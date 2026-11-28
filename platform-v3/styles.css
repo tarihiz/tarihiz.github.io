@@ -29,7 +29,7 @@
 .thinking::before {content:'✧';display:inline-block;margin-right:6px;animation:spin 1.2s linear infinite;}
 @keyframes spin {to {transform:rotate(360deg);}}
 @media (prefers-reduced-motion: reduce){.thinking::before{animation:none;}}
-@media(max-width:760px){.screen:has(.topic-work){overflow:auto;display:block;}.topic-work{display:grid;grid-template-columns:1fr;}.topic-work .pane-body{overflow:visible;}.topic-work .pane{overflow:visible;}}
+@media(max-width:760px){.screen:has(.topic-work){overflow:hidden;display:flex;flex-direction:column;}.topic-work{display:block;overflow:auto;min-height:0;overscroll-behavior:contain;}.topic-work .pane-body{overflow:visible;}.topic-work .pane{overflow:visible;}}
 
 .ai-pending {display:none;align-items:center;gap:.7rem;padding:.65rem 1rem;color:var(--navy);background:#f5eddb;}
 #screen[data-thinking] .ai-pending {display:flex;}
@@ -55,7 +55,7 @@
 .question-card p {margin:0;font:600 clamp(18px,1.35vw,23px)/1.45 Georgia,serif;overflow-wrap:anywhere}
 .mobile-topic-heading {display:none}
 @media(max-width:760px) {
-  .mobile-topic-heading {display:block;position:sticky;top:-1px;z-index:3;background:var(--cream);padding:0 0 10px}
+  .mobile-topic-heading {display:block;position:static;flex:0 0 auto;max-height:45%;overflow:auto;background:var(--cream);padding:0 0 10px}
   .mobile-topic-heading h2 {font-size:20px;margin:0}
   .mobile-topic-heading .question-card {margin-top:8px;padding:10px 12px}
   .mobile-topic-heading .question-card p {font-size:16px;line-height:1.4}
