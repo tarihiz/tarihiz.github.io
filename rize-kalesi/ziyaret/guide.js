@@ -68,6 +68,7 @@ structures.slice(0,8).forEach(([x,y,text],index)=>{
  const id='nokta-'+number;
  const name=number+' numaralı '+([1,3].includes(number)?'burç':'kule');
  parts[id]={name,x,y,images:[],text,caption:'Bryer ve Winfield (1985, s. 333, şek. 118).'};
+ if(document.querySelector('[data-id="'+id+'"]'))return;
  const button=document.createElement('button');
  button.type='button';button.dataset.id=id;button.textContent=name;button.setAttribute('aria-pressed','false');
  lastPlaceButton.before(button);
