@@ -10,6 +10,7 @@ function showToday(on){
 toggle.onclick=()=>showToday(frame.hidden);
 if(!reduced && location.protocol!=='file:')setTimeout(()=>{if(frame.hidden&&!frame.hasAttribute('src'))showToday(true)},1800);
 const parts={
+yol:{name:"6 ve 8 numaralı kuleler arasında ne değişti?",x:67,y:25,images:[],text:"Bryer ve Winfield’a göre 1950’lerde açılan yol, planda 6 ve 8 numarayla gösterilen kuleler arasındaki suru ikiye bölmüştür. Yazarlar, yakın çevrede yaşayan bir kişinin anlatımına dayanarak, 7 numarayla gösterdikleri yuvarlak kulenin kalıntılarının da yol çalışması sırasında ortadan kalktığını aktarır (1985, s. 333).",caption:""},
 ic:{name:'İçkale',x:25,y:46,images:['deniz.webp','ickale.webp'],text:'Bryer ve Winfield, İçkale’yi denizden yaklaşık 150 metre yüksekte, tepesi düz bir alanda tarif eder. Burada beş yuvarlak kule veya burç bulunduğunu belirtirler (1985, s. 332).',caption:'İçkale’nin iki yönden görünümü · Proje drone fotoğrafları.'},
 bati:{name:'Aşağı Kale’nin batı suru',x:32,y:34,images:['bati.webp'],text:'Bryer ve Winfield, planda 1 ve 2 ile gösterilen noktalar arasında, surun iç yüzünde dokuz kemer kaydetmiştir (1985, s. 333). Bu ayrıntı, planda bir çizgi olarak izlediğimiz duvarın yapısını anlamamıza yardımcı olur.',caption:'Batı surunun yamaçtaki görünümü · Proje arşivi.'},
 burc:{name:'9 numaralı burç',x:78.5,y:20,images:['burc.webp'],text:'Bryer ve Winfield, 9 numaralı burcu incelemeleri sırasında ayakta olan en kuzeydeki kule olarak tanımlar (1985, s. 333). Cumhuriyet Caddesi’nde bugün de görülebilen bu yuvarlak burç, tarihsel plan ile günümüz Rize’sini eşleştirmemizi sağlayan en belirgin noktalardan biridir.',caption:'Cumhuriyet Caddesi’ndeki 9 numaralı burç · Proje saha fotoğrafı, 26 Kasım 2026.'}
@@ -21,6 +22,7 @@ for(const btn of options)btn.onclick=()=>{
  el('ring').hidden=el('detail').hidden=!selected;
  if(!selected)return;
  Object.assign(el('ring').style,{left:p.x+'%',top:p.y+'%'});
+ el('photos').hidden=!p.images.length;el('detail').classList.toggle('text-only',!p.images.length);
  el('photos').replaceChildren(...p.images.map((src,i)=>{const img=new Image();img.src=src;img.alt=p.name+' · görünüm '+(i+1);return img}));
  el('photos').scrollLeft=0;el('place').textContent=p.name;el('desc').textContent=p.text;el('caption').textContent=p.caption;el('other').hidden=p.images.length<2;
 };
