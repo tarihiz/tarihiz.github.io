@@ -11,9 +11,9 @@ toggle.onclick=()=>showToday(frame.hidden);
 if(!reduced && location.protocol!=='file:')setTimeout(()=>{if(frame.hidden&&!frame.hasAttribute('src'))showToday(true)},1800);
 const parts={
 yol:{name:"6 ve 8 numaralı kuleler arasında ne değişti?",x:67,y:25,images:[],text:"Bryer ve Winfield’a göre 1950’lerde açılan yol, planda 6 ve 8 numarayla gösterilen kuleler arasındaki suru ikiye bölmüştür. Yazarlar, yakın çevrede yaşayan bir kişinin anlatımına dayanarak, 7 numarayla gösterdikleri yuvarlak kulenin kalıntılarının da yol çalışması sırasında ortadan kalktığını aktarır (1985, s. 333).",caption:""},
-ic:{name:'İçkale',x:25,y:46,images:['deniz.webp','ickale.webp'],text:'Bryer ve Winfield, İçkale’yi denizden yaklaşık 150 metre yüksekte, tepesi düz bir alanda tarif eder. Burada beş yuvarlak kule veya burç bulunduğunu belirtirler (1985, s. 332).',caption:'İçkale’nin iki yönden görünümü · Proje drone fotoğrafları.'},
+ic:{name:'İçkale',x:25,y:46,images:['deniz.webp','ickale.webp'],text:'Bryer ve Winfield, İçkale’yi denizden yaklaşık 150 metre yüksekte, tepesi düz bir alanda tarif eder. Burada beş yuvarlak kule veya burç bulunduğunu belirtirler (1985, s. 332).',caption:'İçkale’nin iki yönden görünümü · Dron fotoğrafları: Samet Kürkçü.'},
 bati:{name:'Aşağı Kale’nin batı suru',x:32,y:34,images:['bati.webp'],text:'Bryer ve Winfield, planda 1 ve 2 ile gösterilen noktalar arasında, surun iç yüzünde dokuz kemer kaydetmiştir (1985, s. 333). Bu ayrıntı, planda bir çizgi olarak izlediğimiz duvarın yapısını anlamamıza yardımcı olur.',caption:'Batı surunun yamaçtaki görünümü · Proje arşivi.'},
-burc:{name:'9 numaralı burç',x:78.5,y:20,images:['burc.webp'],text:'Bryer ve Winfield, 9 numaralı burcu incelemeleri sırasında ayakta olan en kuzeydeki kule olarak tanımlar (1985, s. 333). Cumhuriyet Caddesi’nde bugün de görülebilen bu yuvarlak burç, tarihsel plan ile günümüz Rize’sini eşleştirmemizi sağlayan en belirgin noktalardan biridir.',caption:'Cumhuriyet Caddesi’ndeki 9 numaralı burç · Proje saha fotoğrafı, 26 Kasım 2026.'}
+burc:{name:'9 numaralı kule',x:78.5,y:20,images:['burc.webp'],text:'Bryer ve Winfield, 9 numaralı kuleyi incelemeleri sırasında ayakta olan en kuzeydeki kule olarak tanımlar (1985, s. 333). Cumhuriyet Caddesi’nde bugün de görülebilen bu yuvarlak kule, tarihsel plan ile günümüz Rize’sini eşleştirmemizi sağlayan en belirgin noktalardan biridir.',caption:'Cumhuriyet Caddesi’ndeki 9 numaralı kule · Proje saha fotoğrafı, 26 Kasım 2026.'}
 };
 const options=document.querySelectorAll('[data-id]');
 for(const btn of options)btn.onclick=()=>{
@@ -33,10 +33,11 @@ function addTowerMarkers(viewer){
   const number=index+1, marker=document.createElement('button');
   marker.type='button';marker.className='tower';marker.slot='hotspot-tower-'+number;
   marker.dataset.position=position;marker.dataset.normal='0 1 0';
-  marker.textContent=String(number);marker.setAttribute('aria-label',number+' numaralı burç');
+  const label=number+' numaralı '+([1,3].includes(number)?'burç':'kule');
+  marker.textContent=String(number);marker.setAttribute('aria-label',label);
   marker.onclick=()=>{
    viewer.cameraTarget=position;
-   el('tower-note').textContent=number===9?'9 numaralı burç · Cumhuriyet Caddesi’nde bugün görülebilen yuvarlak burç.':number+' numaralı burç · Tarihsel plandaki konumun model üzerindeki yaklaşık karşılığı.';
+   el('tower-note').textContent=number===9?'9 numaralı kule · Cumhuriyet Caddesi’nde bugün görülebilen yuvarlak kule.':label+' · Tarihsel plandaki konumun model üzerindeki yaklaşık karşılığı.';
   };
   viewer.append(marker);
  });
@@ -55,7 +56,17 @@ el('load').onclick=async()=>{
  }catch{fail()}
 };
 const api='https://wgobtkspzezvlhepscim.supabase.co/rest/v1/rpc/',publicKey='sb_publishable_oCSetSNQ3yNH-cEOG1JXrQ_KEJoLNKm';
-async function rpc(name,body){const res=await fetch(api+name,{method:'POST',headers:{'Content-Type':'application/json',apikey:publicKey},body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error(String(res.status))}
+async function rpc(name,body){const res=await fetch(api+name,{method:'POST',headers:{'Content-Type':'application/json',apikey:publicKey},body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error(String(res.status));return res}
+async function showVisitTotal(){
+ try{
+  const response=await rpc('rk_ziyaret_toplami',{});
+  const count=await response.json();
+  if(Number.isSafeInteger(count)&&count>=0){
+   el('visit-total').textContent='Toplam ziyaret sayısı: '+count.toLocaleString('tr-TR');
+   el('visit-total').hidden=false;
+  }
+ }catch{/* Toplam okunamazsa görüş formu kullanılabilir. */}
+}
 let visit;
 async function start(){
  if(location.hostname!=='tarihiz.github.io'){el('reply').textContent='Görüş gönderimi ziyaretçi rehberinin yayındaki sürümünde kullanılabilir.';return}
@@ -64,6 +75,7 @@ async function start(){
  const src=new URLSearchParams(location.search).get('kaynak');
  await rpc('rk_ziyaret',{oturum:visit,kaynak:['giris','masa'].includes(src)?src:'dogrudan'});
  el('send').disabled=false;el('reply').textContent='';
+  showVisitTotal();
  }catch{el('reply').textContent='Görüş gönderimi şu anda kullanılamıyor.'}
 }
 start();
@@ -72,11 +84,14 @@ el('feedback').onsubmit=async e=>{e.preventDefault();const value=el('msg').value
 const mapViews={
  uydu:['https://cdn.jsdelivr.net/gh/ercankocan/rize-kalesi@0125c30b722366312d65e43514ad517b223a5a59/uydu-rize.jpg','Alan çizimleri eklenmeden önceki uydu görüntüsü.'],
  bindirme:['https://cdn.jsdelivr.net/gh/ercankocan/rize-kalesi@0125c30b722366312d65e43514ad517b223a5a59/plan-rize.jpg','Bryer ve Winfield’ın tarihsel planı güncel uydu görüntüsünün üzerinde.'],
- arazi:['https://cdn.jsdelivr.net/gh/ercankocan/rize-kalesi@0125c30b722366312d65e43514ad517b223a5a59/alan-rize.jpg','Tarihsel plana göre belirlenen kale alanı ve bu sınır içindeki alan ölçümleri.']
+ arazi:['alan-kule.svg','Tarihsel plana göre belirlenen kale alanı ve bu sınır içindeki alan ölçümleri.']
 };
 const mapButtons=document.querySelectorAll('[data-map]');
 for(const button of mapButtons)button.onclick=()=>{
  const [src,caption]=mapViews[button.dataset.map];
  for(const option of mapButtons)option.setAttribute('aria-pressed',String(option===button));
- el('land-map').src=src;el('map-full').href=src;el('land-map').alt=caption;el('land-caption').textContent=caption;
+ const labelled=button.dataset.map==='arazi';
+ el('land-labelled').hidden=!labelled;el('land-map').hidden=labelled;
+ if(!labelled)el('land-map').src=src;
+ el('map-full').href=src;el('land-map').alt=caption;el('land-caption').textContent=caption;
 };

@@ -3,3 +3,7 @@
 #land-map{display:block;width:100%;height:auto;border-radius:6px}.map-source{font-size:14px;color:#4d6356}
 
 #detail.text-only{display:block}#detail.text-only .pad{max-width:800px}.areas{width:100%;border-collapse:collapse;margin-top:24px;font-variant-numeric:tabular-nums}.areas caption{text-align:left;margin-bottom:10px}.areas th,.areas td{border:1px solid #bcc9bc;padding:9px;text-align:right}.areas th:first-child{text-align:left}.areas tbody th{font-weight:400}.areas thead,.areas tr:last-child td,.areas tbody tr:last-child th{background:#e8ece0}.areas td{white-space:nowrap}@media(max-width:600px){.areas{font-size:14px;line-height:1.35}.areas td,.areas th{padding:6px}}
+
+#visit-total{text-align:center;font-size:.9rem;margin:1.5rem 0;color:#43564f}
+
+#land-labelled{display:block;width:100%;aspect-ratio:1657/915;pointer-events:none}#land-labelled[hidden],#land-map[hidden]{display:none}
