@@ -25,6 +25,20 @@ for(const btn of options)btn.onclick=()=>{
  el('photos').scrollLeft=0;el('place').textContent=p.name;el('desc').textContent=p.text;el('caption').textContent=p.caption;el('other').hidden=p.images.length<2;
 };
 el('other').onclick=()=>{const g=el('photos');g.scrollTo({left:g.scrollLeft>g.clientWidth/2?0:g.clientWidth,behavior:reduced?'instant':'smooth'})};
+const towerPositions=["-0.2778m 0.1601m -0.1341m", "-0.2091m 0.1266m -0.1275m", "-0.1015m 0.1146m -0.1293m", "-0.0194m 0.0596m -0.1357m", "0.0895m 0.0371m -0.1208m", "0.2229m -0.0232m -0.0802m", "0.3493m -0.0319m -0.0202m", "0.4841m -0.0692m 0.0301m", "0.7596m -0.1751m -0.0804m"];
+function addTowerMarkers(viewer){
+ towerPositions.forEach((position,index)=>{
+  const number=index+1, marker=document.createElement('button');
+  marker.type='button';marker.className='tower';marker.slot='hotspot-tower-'+number;
+  marker.dataset.position=position;marker.dataset.normal='0 1 0';
+  marker.textContent=String(number);marker.setAttribute('aria-label',number+' numaralı burç');
+  marker.onclick=()=>{
+   viewer.cameraTarget=position;
+   el('tower-note').textContent=number===9?'9 numaralı burç · Cumhuriyet Caddesi’nde bugün görülebilen yuvarlak burç.':number+' numaralı burç · Tarihsel plandaki konumun model üzerindeki yaklaşık karşılığı.';
+  };
+  viewer.append(marker);
+ });
+}
 const assetBase='https://cdn.jsdelivr.net/gh/ercankocan/rize-kalesi@0125c30b722366312d65e43514ad517b223a5a59/';
 el('load').onclick=async()=>{
  const load=el('load'),stage=el('stage'),status=el('modelstatus');load.disabled=true;status.textContent='3B model yükleniyor…';
@@ -33,6 +47,7 @@ el('load').onclick=async()=>{
  try{
  if(!customElements.get('model-viewer'))await import(assetBase+'viewer.js');
  viewer=document.createElement('model-viewer');viewer.alt='Rize Kalesi’nin tarihsel rekonstrüksiyonu';viewer.setAttribute('camera-controls','');viewer.setAttribute('loading','eager');viewer.setAttribute('touch-action','pan-y');
+ addTowerMarkers(viewer);viewer.setAttribute('camera-orbit','0deg 47deg 2.8m');
  viewer.addEventListener('load',()=>{load.hidden=true;status.textContent='Modeli döndürmek için sürükleyin.'},{once:true});
  viewer.addEventListener('error',fail,{once:true});stage.querySelector('img').hidden=true;stage.append(viewer);viewer.src=assetBase+'kale.glb';
  }catch{fail()}
