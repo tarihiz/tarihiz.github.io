@@ -15,6 +15,63 @@ ic:{name:'İçkale',x:25,y:46,images:['deniz.webp','ickale.webp'],text:'Bryer ve
 bati:{name:'Aşağı Kale’nin batı suru',x:32,y:34,images:['bati.webp'],text:'Bryer ve Winfield, planda 1 ve 2 ile gösterilen noktalar arasında, surun iç yüzünde dokuz kemer kaydetmiştir (1985, s. 333). Bu ayrıntı, planda bir çizgi olarak izlediğimiz duvarın yapısını anlamamıza yardımcı olur.',caption:'Batı surunun yamaçtaki görünümü · Proje arşivi.'},
 burc:{name:'9 numaralı kule',x:78.5,y:20,images:['burc.webp'],text:'Bryer ve Winfield, 9 numaralı kuleyi incelemeleri sırasında ayakta olan en kuzeydeki kule olarak tanımlar (1985, s. 333). Cumhuriyet Caddesi’nde bugün de görülebilen bu yuvarlak kule, tarihsel plan ile günümüz Rize’sini eşleştirmemizi sağlayan en belirgin noktalardan biridir.',caption:'Cumhuriyet Caddesi’ndeki 9 numaralı kule · Proje saha fotoğrafı, 26 Kasım 2026.'}
 };
+const structures=[
+ [
+  31.4,
+  35.1,
+  "Batı surundaki küçük burç yarım daire biçimindeydi."
+ ],
+ [
+  35.2,
+  32.9,
+  "Bu iki katlı kulenin iç çapı yaklaşık 5 metreydi. Duvarları yer yer 2 metreye yakın kalınlıktaydı."
+ ],
+ [
+  40.3,
+  33.5,
+  "Dikdörtgen biçimli bu burç, 1 numaralı yarım daire biçimli burçtan biraz daha büyüktü."
+ ],
+ [
+  45.1,
+  34.9,
+  "Bryer ve Winfield, büyük ve dikdörtgen planlı bir kule tarif eder. İncelemeleri sırasında 5 numaralı kuleye uzanan ana sur duvarı artık görülemiyordu."
+ ],
+ [
+  54.3,
+  31.2,
+  "Yaklaşık 12 metre uzunluğunda ve 7 metre genişliğindeki bu dikdörtgen kule iki bölmeden oluşuyordu."
+ ],
+ [
+  61,
+  26.7,
+  "Dikdörtgen kulenin kuzeybatı yüzünde tuğla kemerli bir pencere vardı. Kulenin yaklaşık 2 metre yakınında yuvarlak kemerli bir kapı bulunuyordu."
+ ],
+ [
+  67.6,
+  24.6,
+  "Bryer ve Winfield, burada yuvarlak bir kulenin bulunduğunu aktarır. Yakında yaşayan bir kişinin anlatımına göre kulenin kalıntıları 1950’lerde yol açılırken ortadan kalkmıştır."
+ ],
+ [
+  72.6,
+  22.7,
+  "Bu dikdörtgen kuleyi ana sur duvarı iki bölmeye ayırıyordu. Planda kıyı yönünde izlenen bir sonraki yapı 9 numaralı kuledir."
+ ],
+ [
+  78.3,
+  20.5,
+  "Bryer ve Winfield’ın incelemeleri sırasında ayakta olan en kuzeydeki kuleydi. Yuvarlak gövdesi bugün Cumhuriyet Caddesi’nde görülebilir."
+ ]
+];
+const lastPlaceButton=document.querySelector('[data-id="burc"]');
+structures.slice(0,8).forEach(([x,y,text],index)=>{
+ const number=index+1;
+ const id='nokta-'+number;
+ const name=number+' numaralı '+([1,3].includes(number)?'burç':'kule');
+ parts[id]={name,x,y,images:[],text,caption:'Bryer ve Winfield (1985, s. 333, şek. 118).'};
+ const button=document.createElement('button');
+ button.type='button';button.dataset.id=id;button.textContent=name;button.setAttribute('aria-pressed','false');
+ lastPlaceButton.before(button);
+});
 const options=document.querySelectorAll('[data-id]');
 for(const btn of options)btn.onclick=()=>{
  const selected=btn.getAttribute('aria-pressed')!=='true', p=parts[btn.dataset.id];
@@ -37,7 +94,7 @@ function addTowerMarkers(viewer){
   marker.textContent=String(number);marker.setAttribute('aria-label',label);
   marker.onclick=()=>{
    viewer.cameraTarget=position;
-   el('tower-note').textContent=number===9?'9 numaralı kule · Cumhuriyet Caddesi’nde bugün görülebilen yuvarlak kule.':label+' · Tarihsel plandaki konumun model üzerindeki yaklaşık karşılığı.';
+   el('tower-note').textContent=label+' · '+structures[index][2]+' (Bryer ve Winfield, 1985, s. 333, şek. 118).';
   };
   viewer.append(marker);
  });
