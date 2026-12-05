@@ -67,3 +67,14 @@ async function start(){
 start();
 el('feedback').onsubmit=async e=>{e.preventDefault();const value=el('msg').value.trim();if(!value||!visit)return;el('send').disabled=true;
  try{await rpc('rk_gorus',{oturum:visit,metin:value});el('msg').value='';el('reply').textContent='Teşekkür ederiz. Görüşünüz proje ekibine ulaştı.'}catch{el('reply').textContent='Görüşünüz kaydedilemedi. Yeniden deneyebilirsiniz.'}finally{el('send').disabled=false}};
+const mapViews={
+ uydu:['https://cdn.jsdelivr.net/gh/ercankocan/rize-kalesi@0125c30b722366312d65e43514ad517b223a5a59/uydu-rize.jpg','Alan çizimleri eklenmeden önceki uydu görüntüsü.'],
+ bindirme:['https://cdn.jsdelivr.net/gh/ercankocan/rize-kalesi@0125c30b722366312d65e43514ad517b223a5a59/plan-rize.jpg','Bryer ve Winfield’ın tarihsel planı güncel uydu görüntüsünün üzerinde.'],
+ arazi:['https://cdn.jsdelivr.net/gh/ercankocan/rize-kalesi@0125c30b722366312d65e43514ad517b223a5a59/alan-rize.jpg','Tarihsel plana göre belirlenen kale alanı ve bu sınır içindeki alan ölçümleri.']
+};
+const mapButtons=document.querySelectorAll('[data-map]');
+for(const button of mapButtons)button.onclick=()=>{
+ const [src,caption]=mapViews[button.dataset.map];
+ for(const option of mapButtons)option.setAttribute('aria-pressed',String(option===button));
+ el('land-map').src=src;el('map-full').href=src;el('land-map').alt=caption;el('land-caption').textContent=caption;
+};
