@@ -118,10 +118,10 @@ const api='https://wgobtkspzezvlhepscim.supabase.co/rest/v1/rpc/',publicKey='sb_
 async function rpc(name,body){const res=await fetch(api+name,{method:'POST',headers:{'Content-Type':'application/json',apikey:publicKey},body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error(String(res.status));return res}
 async function showVisitTotal(){
  try{
-  const response=await rpc('rk_ziyaret_toplami',{});
+  const response=await rpc('rk_karekod_toplami',{});
   const count=await response.json();
   if(Number.isSafeInteger(count)&&count>=0){
-   el('visit-total').textContent='Toplam ziyaret sayısı: '+count.toLocaleString('tr-TR');
+   el('visit-total').textContent='Karekod bağlantısı üzerinden ziyaret sayısı: '+count.toLocaleString('tr-TR');
    el('visit-total').hidden=false;
   }
  }catch{/* Toplam okunamazsa görüş formu kullanılabilir. */}
@@ -131,15 +131,17 @@ async function start(){
  if(location.hostname!=='tarihiz.github.io'){el('reply').textContent='Görüş gönderimi ziyaretçi rehberinin yayındaki sürümünde kullanılabilir.';return}
  try{
  visit=sessionStorage.getItem('rk-visit')||crypto.randomUUID();sessionStorage.setItem('rk-visit',visit);
- const src=new URLSearchParams(location.search).get('kaynak');
- await rpc('rk_ziyaret',{oturum:visit,kaynak:['giris','masa'].includes(src)?src:'dogrudan'});
  el('send').disabled=false;el('reply').textContent='';
-  showVisitTotal();
+ if(new URLSearchParams(location.search).get('kaynak')==='karekod'){
+  try{await rpc('rk_karekod_kaydet',{oturum:visit})}
+  catch{el('visit-total').textContent='Karekod ziyaret sayısı şu anda gösterilemiyor.';return}
+ }
+ await showVisitTotal();
  }catch{el('reply').textContent='Görüş gönderimi şu anda kullanılamıyor.'}
 }
 start();
 el('feedback').onsubmit=async e=>{e.preventDefault();const value=el('msg').value.trim();if(!value||!visit)return;el('send').disabled=true;
- try{await rpc('rk_gorus',{oturum:visit,metin:value});el('msg').value='';el('reply').textContent='Teşekkür ederiz. Görüşünüz proje ekibine ulaştı.'}catch{el('reply').textContent='Görüşünüz kaydedilemedi. Yeniden deneyebilirsiniz.'}finally{el('send').disabled=false}};
+ try{await rpc('rk_ziyaret',{oturum:visit,kaynak:'dogrudan'});await rpc('rk_gorus',{oturum:visit,metin:value});el('msg').value='';el('reply').textContent='Teşekkür ederiz. Görüşünüz proje ekibine ulaştı.'}catch{el('reply').textContent='Görüşünüz kaydedilemedi. Yeniden deneyebilirsiniz.'}finally{el('send').disabled=false}};
 const mapViews={
  uydu:['https://cdn.jsdelivr.net/gh/ercankocan/rize-kalesi@0125c30b722366312d65e43514ad517b223a5a59/uydu-rize.jpg','Alan çizimleri eklenmeden önceki uydu görüntüsü.'],
  bindirme:['https://cdn.jsdelivr.net/gh/ercankocan/rize-kalesi@0125c30b722366312d65e43514ad517b223a5a59/plan-rize.jpg','Bryer ve Winfield’ın tarihsel planı güncel uydu görüntüsünün üzerinde.'],
