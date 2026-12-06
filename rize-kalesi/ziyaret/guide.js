@@ -10,6 +10,7 @@ function showToday(on){
 toggle.onclick=()=>showToday(frame.hidden);
 if(!reduced && location.protocol!=='file:')setTimeout(()=>{if(frame.hidden&&!frame.hasAttribute('src'))showToday(true)},1800);
 const parts={
+duvar789:{name:'7–8–9 numaralı kuleler boyunca uzanan duvar',x:73,y:23,images:['duvar-7-8-9-uydu.webp'],text:'Tarihsel planda 7, 8 ve 9 numaralı kulelerin sıralandığı hat boyunca uzanan sur duvarının bazı bölümleri bugün de ayaktadır. Uydu görüntüsünde Cumhuriyet Caddesi yakınında korunan duvar kesimi görülür.',caption:'Uydu görüntüsü: Google Maps. Görüntü sağlayıcıları: Airbus ve Maxar Technologies.'},
 yol:{name:"6 ve 8 numaralı kuleler arasında ne değişti?",x:67,y:25,images:[],text:"Bryer ve Winfield’a göre 1950’lerde açılan yol, planda 6 ve 8 numarayla gösterilen kuleler arasındaki suru ikiye bölmüştür. Yazarlar, yakın çevrede yaşayan bir kişinin anlatımına dayanarak, 7 numarayla gösterdikleri yuvarlak kulenin kalıntılarının da yol çalışması sırasında ortadan kalktığını aktarır (1985, s. 333).",caption:""},
 ic:{name:'İçkale',x:25,y:46,images:['deniz.webp','ickale.webp'],text:'Bryer ve Winfield, İçkale’yi denizden yaklaşık 150 metre yüksekte, tepesi düz bir alanda tarif eder. Burada beş yuvarlak kule veya burç bulunduğunu belirtirler (1985, s. 332).',caption:'İçkale’nin iki yönden görünümü · Dron fotoğrafları: Samet Kürkçü.'},
 bati:{name:'Aşağı Kale’nin batı suru',x:32,y:34,images:['bati.webp'],text:'Bryer ve Winfield, planda 1 ve 2 ile gösterilen noktalar arasında, surun iç yüzünde dokuz kemer kaydetmiştir (1985, s. 333). Bu ayrıntı, planda bir çizgi olarak izlediğimiz duvarın yapısını anlamamıza yardımcı olur.',caption:'Batı surunun yamaçtaki görünümü · Proje arşivi.'},
@@ -76,12 +77,12 @@ for(const btn of options)btn.onclick=()=>{
  for(const b of options)b.setAttribute('aria-pressed',String(selected&&b===btn));
  el('ring').hidden=el('detail').hidden=!selected;
  if(!selected)return;
- const archive=archivePhotos[btn.dataset.id]||'';
+ const archive=archivePhotos[btn.dataset.id==='duvar789'?'nokta-8':btn.dataset.id]||'';
  el('archive-photo').innerHTML=archive?'<b>Arşiv fotoğrafları</b>'+archive:'';
  if(btn.dataset.id==='bati')el('archive-photo').insertAdjacentHTML('beforeend',archivePhotos['nokta-1']+archivePhotos['nokta-2']);
- Object.assign(el('ring').style,{left:p.x+'%',top:p.y+'%'});
+ Object.assign(el('ring').style,{left:p.x+'%',top:p.y+'%',width:btn.dataset.id==='duvar789'?'15%':'',height:btn.dataset.id==='duvar789'?'7%':'',rotate:btn.dataset.id==='duvar789'?'-8deg':''});
  el('photos').hidden=!p.images.length;el('detail').classList.toggle('text-only',!p.images.length);
- el('photos').replaceChildren(...p.images.map((src,i)=>{const img=new Image();img.src=src;img.alt=p.name+' · görünüm '+(i+1);return img}));
+ el('photos').replaceChildren(...p.images.map((src,i)=>{const img=new Image();img.src=src;if(btn.dataset.id==='duvar789')img.style.objectFit='contain';img.alt=p.name+' · görünüm '+(i+1);return img}));
  el('photos').scrollLeft=0;el('place').textContent=btn.querySelector('strong').textContent+' · '+btn.querySelector('span').textContent;el('desc').textContent=p.text;el('caption').textContent=(p.images.length?'Güncel görünüm · ':'')+p.caption;el('other').hidden=p.images.length<2;
 };
 el('other').onclick=()=>{const g=el('photos');g.scrollTo({left:g.scrollLeft>g.clientWidth/2?0:g.clientWidth,behavior:reduced?'instant':'smooth'})};
