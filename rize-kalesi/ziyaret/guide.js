@@ -69,23 +69,102 @@ structures.slice(0,8).forEach(([x,y,text],index)=>{
  const name=number+' numaralı '+([1,3].includes(number)?'burç':'kule');
  parts[id]={name,x,y,images:[],text,caption:'Bryer ve Winfield (1985, s. 333, şek. 118).'};
 });
-const archivePhotos={"ic":"<figure style=\"margin:1rem 0\"><a href=\"levha-270a.webp\" target=\"_blank\" rel=\"noopener\"><img loading=\"lazy\" style=\"display:block;max-width:100%;width:auto;max-height:28rem\" src=\"levha-270a.webp\" alt=\"Aşağı Kale ve İçkale’nin surlarla çevrili yerleşimden güneye doğru görünümü.\"></a><figcaption>Aşağı Kale ve İçkale’nin surlarla çevrili yerleşimden güneye doğru görünümü. Kaynak: Bryer ve Winfield (1985), levha 270a.</figcaption></figure>","nokta-1":"<figure style=\"margin:1rem 0\"><a href=\"levha-271a.webp\" target=\"_blank\" rel=\"noopener\"><img loading=\"lazy\" style=\"display:block;max-width:100%;width:auto;max-height:28rem\" src=\"levha-271a.webp\" alt=\"1 numaralı burç ile 2 numaralı kulenin dıştan görünümü.\"></a><figcaption>1 numaralı burç ile 2 numaralı kulenin dıştan görünümü. Kaynak: Bryer ve Winfield (1985), levha 271a.</figcaption></figure>","bati":"<figure style=\"margin:1rem 0\"><a href=\"levha-271b.webp\" target=\"_blank\" rel=\"noopener\"><img loading=\"lazy\" style=\"display:block;max-width:100%;width:auto;max-height:28rem\" src=\"levha-271b.webp\" alt=\"Aşağı Kale’nin batı surunun iç yüzündeki kemerler.\"></a><figcaption>Aşağı Kale’nin batı surunun iç yüzündeki kemerler. Kaynak: Bryer ve Winfield (1985), levha 271b.</figcaption></figure>","nokta-2":"<figure style=\"margin:1rem 0\"><a href=\"levha-271c.webp\" target=\"_blank\" rel=\"noopener\"><img loading=\"lazy\" style=\"display:block;max-width:100%;width:auto;max-height:28rem\" src=\"levha-271c.webp\" alt=\"Batı surunun iç yüzündeki kemerler ve 2 numaralı kule.\"></a><figcaption>Batı surunun iç yüzündeki kemerler ve 2 numaralı kule. Kaynak: Bryer ve Winfield (1985), levha 271c.</figcaption></figure>","nokta-5":"<figure style=\"margin:1rem 0\"><a href=\"levha-272a.webp\" target=\"_blank\" rel=\"noopener\"><img loading=\"lazy\" style=\"display:block;max-width:100%;width:auto;max-height:28rem\" src=\"levha-272a.webp\" alt=\"5 numaralı kulenin tuğla kemerleri ve tonozu.\"></a><figcaption>5 numaralı kulenin tuğla kemerleri ve tonozu. Kaynak: Bryer ve Winfield (1985), levha 272a.</figcaption></figure>","nokta-8":"<figure style=\"margin:1rem 0\"><a href=\"levha-272c.webp\" target=\"_blank\" rel=\"noopener\"><img loading=\"lazy\" style=\"display:block;max-width:100%;width:auto;max-height:28rem\" src=\"levha-272c.webp\" alt=\"Surlarla çevrili yerleşimin kuzeybatı ucundaki 8 numaralı kule.\"></a><figcaption>Surlarla çevrili yerleşimin kuzeybatı ucundaki 8 numaralı kule. Kaynak: Bryer ve Winfield (1985), levha 272c.</figcaption></figure>","burc":"<figure style=\"margin:1rem 0\"><a href=\"levha-272b.webp\" target=\"_blank\" rel=\"noopener\"><img loading=\"lazy\" style=\"display:block;max-width:100%;width:auto;max-height:28rem\" src=\"levha-272b.webp\" alt=\"9 numaralı kulenin temelindeki erken dönem taş örgüsü.\"></a><figcaption>9 numaralı kulenin temelindeki erken dönem taş örgüsü. Kaynak: Bryer ve Winfield (1985), levha 272b.</figcaption></figure>"};
-el('archive-photo').onclick=e=>{if(e.target.closest('a[href="#genel-gorunum"]')) el('genel-gorunum').open=true};
-const options=document.querySelectorAll('[data-id]');
-for(const btn of options)btn.onclick=()=>{
- const selected=btn.getAttribute('aria-pressed')!=='true', p=parts[btn.dataset.id];
- for(const b of options)b.setAttribute('aria-pressed',String(selected&&b===btn));
- el('ring').hidden=el('detail').hidden=!selected;
- if(!selected)return;
- const archive=archivePhotos[btn.dataset.id==='duvar789'?'nokta-8':btn.dataset.id]||'';
- el('archive-photo').innerHTML=archive?'<b>Arşiv fotoğrafları</b>'+archive:'';
- if(btn.dataset.id==='bati')el('archive-photo').insertAdjacentHTML('beforeend',archivePhotos['nokta-1']+archivePhotos['nokta-2']);
- Object.assign(el('ring').style,{left:p.x+'%',top:p.y+'%',width:btn.dataset.id==='duvar789'?'15%':'',height:btn.dataset.id==='duvar789'?'7%':'',rotate:btn.dataset.id==='duvar789'?'-8deg':''});
- el('photos').hidden=!p.images.length;el('detail').classList.toggle('text-only',!p.images.length);
- el('photos').replaceChildren(...p.images.map((src,i)=>{const img=new Image();img.src=src;if(btn.dataset.id==='duvar789')img.style.objectFit='contain';img.alt=p.name+' · görünüm '+(i+1);return img}));
- el('photos').scrollLeft=0;el('place').textContent=btn.querySelector('strong').textContent+' · '+btn.querySelector('span').textContent;el('desc').textContent=p.text;el('caption').textContent=(p.images.length?'Güncel görünüm · ':'')+p.caption;el('other').hidden=p.images.length<2;
+const archives={
+  "ic": {
+    "src": "levha-270a.webp",
+    "caption": "Aşağı Kale ve İçkale’nin surlarla çevrili yerleşimden güneye doğru görünümü. Kaynak: Bryer ve Winfield (1985), levha 270a.",
+    "kind": "Arşiv fotoğrafı"
+  },
+  "nokta-1": {
+    "src": "levha-271a.webp",
+    "caption": "1 numaralı burç ile 2 numaralı kulenin dıştan görünümü. Kaynak: Bryer ve Winfield (1985), levha 271a.",
+    "kind": "Arşiv fotoğrafı"
+  },
+  "bati": {
+    "src": "levha-271b.webp",
+    "caption": "Aşağı Kale’nin batı surunun iç yüzündeki kemerler. Kaynak: Bryer ve Winfield (1985), levha 271b.",
+    "kind": "Arşiv fotoğrafı"
+  },
+  "nokta-2": {
+    "src": "levha-271c.webp",
+    "caption": "Batı surunun iç yüzündeki kemerler ve 2 numaralı kule. Kaynak: Bryer ve Winfield (1985), levha 271c.",
+    "kind": "Arşiv fotoğrafı"
+  },
+  "nokta-5": {
+    "src": "levha-272a.webp",
+    "caption": "5 numaralı kulenin tuğla kemerleri ve tonozu. Kaynak: Bryer ve Winfield (1985), levha 272a.",
+    "kind": "Arşiv fotoğrafı"
+  },
+  "nokta-8": {
+    "src": "levha-272c.webp",
+    "caption": "Surlarla çevrili yerleşimin kuzeybatı ucundaki 8 numaralı kule. Kaynak: Bryer ve Winfield (1985), levha 272c.",
+    "kind": "Arşiv fotoğrafı"
+  },
+  "burc": {
+    "src": "levha-272b.webp",
+    "caption": "9 numaralı kulenin temelindeki erken dönem taş örgüsü. Kaynak: Bryer ve Winfield (1985), levha 272b.",
+    "kind": "Arşiv fotoğrafı"
+  }
 };
-el('other').onclick=()=>{const g=el('photos');g.scrollTo({left:g.scrollLeft>g.clientWidth/2?0:g.clientWidth,behavior:reduced?'instant':'smooth'})};
+const placeView=el('place-view'), imageView=el('image-view');
+const groupButtons=[el('group-0'),el('group-1')];
+groupButtons.forEach((tab,index)=>tab.onclick=()=>{
+ groupButtons.forEach((other,i)=>{
+  other.setAttribute('aria-pressed',String(index===i));
+  el('panel-'+i).dataset.current=String(index===i);
+ });
+});
+const placeButtons=[...document.querySelectorAll('.place-group [data-id]')];
+let activeButton, media=[], mediaIndex=0;
+function graphic(item){
+ if(!item.crop){
+  const image=new Image();image.src=item.src;image.alt=item.caption;return image;
+ }
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ const [x,y]=item.crop;
+ svg.setAttribute('viewBox',[x-72,y-48,144,96].join(' '));
+ svg.setAttribute('role','img');svg.setAttribute('aria-label',item.caption);
+ svg.innerHTML='<image href="plan.webp" width="1056" height="704"/><circle cx="'+x+'" cy="'+y+'" r="10" fill="none" stroke="#a03c21" stroke-width="2"/>';
+ return svg;
+}
+function showMedia(){
+ const item=media[mediaIndex];el('media-item').replaceChildren(graphic(item));
+ el('media-kind').textContent=item.kind;el('caption').textContent=item.caption;
+ el('media-next').hidden=media.length<2;
+ el('media-next').textContent='Diğer görsel ('+(mediaIndex+1)+'/'+media.length+') →';
+}
+function selectPlace(button){
+ activeButton=button;
+ const id=button.dataset.id,p=parts[id];
+ el('place').textContent=button.textContent;el('place-state').textContent=button.dataset.state;el('desc').textContent=p.text;
+ media=p.images.map(src=>({src,caption:p.caption,kind:'Güncel görünüm'}));
+ const keys=id==='bati'?['bati','nokta-1','nokta-2']:[id==='duvar789'?'nokta-8':id];
+ for(const key of keys){if(archives[key])media.push(archives[key]);}
+ if(!media.length)media.push({crop:[Math.round(p.x*10.56),Math.round(p.y*7.04)],kind:'Tarihsel plan ayrıntısı',caption:'Bryer ve Winfield (1985), şekil 118. İşaretli nokta: '+button.textContent+'.'});
+ mediaIndex=0;showMedia();placeView.querySelector('.view-body').scrollTop=0;
+ const ring=el('ring');ring.hidden=false;
+ Object.assign(ring.style,{left:p.x+'%',top:p.y+'%',width:id==='duvar789'?'15%':'',height:id==='duvar789'?'7%':''});
+ if(!placeView.open)placeView.showModal();
+}
+placeButtons.forEach(button=>button.onclick=()=>selectPlace(button));
+function stepPlace(step){
+ const group=[...activeButton.closest('.place-group').querySelectorAll('[data-id]')];
+ selectPlace(group[(group.indexOf(activeButton)+step+group.length)%group.length]);
+}
+el('place-prev').onclick=()=>stepPlace(-1);el('place-next').onclick=()=>stepPlace(1);
+el('media-next').onclick=()=>{mediaIndex=(mediaIndex+1)%media.length;showMedia()};
+function openImage(item){
+ el('zoom-item').replaceChildren(graphic(item));el('zoom-scroll').classList.remove('magnified');el('zoom-toggle').textContent='Yakınlaştır';imageView.showModal();
+}
+el('zoom-toggle').onclick=()=>{const on=el('zoom-scroll').classList.toggle('magnified');el('zoom-toggle').textContent=on?'Sığdır':'Yakınlaştır'};
+el('media-open').onclick=()=>openImage(media[mediaIndex]);
+const planLink=document.querySelector('#plan .sheet + figcaption a');
+planLink.onclick=e=>{e.preventDefault();openImage({src:'plan.webp',caption:'Rize Kalesi tarihsel planı'})};
+document.querySelector('#plan .sheet img').onclick=()=>planLink.click();
+const coastLink=el('genel-gorunum').querySelector('a');
+coastLink.onclick=e=>{e.preventDefault();openImage({src:coastLink.href,caption:coastLink.querySelector('img').alt})};
+for(const dialog of [placeView,imageView])dialog.querySelector('.dismiss').onclick=()=>dialog.close();
+
 const towerPositions=["-0.2778m 0.1601m -0.1341m", "-0.2091m 0.1266m -0.1275m", "-0.1015m 0.1146m -0.1293m", "-0.0194m 0.0596m -0.1357m", "0.0895m 0.0371m -0.1208m", "0.2229m -0.0232m -0.0802m", "0.3493m -0.0319m -0.0202m", "0.4841m -0.0692m 0.0301m", "0.7596m -0.1751m -0.0804m"];
 function addTowerMarkers(viewer){
  towerPositions.forEach((position,index)=>{
