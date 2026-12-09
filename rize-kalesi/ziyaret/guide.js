@@ -10,6 +10,8 @@ function showToday(on){
 toggle.onclick=()=>showToday(frame.hidden);
 if(!reduced && location.protocol!=='file:')setTimeout(()=>{if(frame.hidden&&!frame.hasAttribute('src'))showToday(true)},1800);
 const parts={
+ 'dogu-sur':{planLabel:'Possible line of wall',images:[],text:'Bryer ve Winfield’ın planında İçkale’den kıyıya doğru uzanan muhtemel bir doğu sur hattı gösterilir (1985, şek. 118). Bugün bu güzergâhta ayakta kalan bir sur bölümü görülmez.'},
+ 'deniz-sur':{planLabel:'Possible line of sea wall',images:[],text:'Bryer ve Winfield’ın planında eski kıyı çizgisi boyunca muhtemel bir deniz suru gösterilir (1985, şek. 118). Bugün bu hat boyunca ayakta kalan bir sur bölümü görülmez.'},
 duvar789:{name:'7–8–9 numaralı kuleler boyunca uzanan duvar',x:73,y:23,images:['duvar-7-8-9-dron.webp'],text:'Tarihsel planda 7, 8 ve 9 numaralı kulelerin sıralandığı hat boyunca uzanan sur duvarının bazı bölümleri bugün de ayaktadır. Dron fotoğrafında, Cumhuriyet Caddesi yakınındaki yuvarlak kule ile ona bağlanan duvar kesimi yukarıdan görülür.',caption:'Dron fotoğrafı: Samet Kürkçü.'},
 yol:{name:"6 ve 8 numaralı kuleler arasında ne değişti?",x:67,y:25,images:[],text:"Bryer ve Winfield’a göre 1950’lerde açılan yol, planda 6 ve 8 numarayla gösterilen kuleler arasındaki suru ikiye bölmüştür. Yazarlar, yakın çevrede yaşayan bir kişinin anlatımına dayanarak, 7 numarayla gösterdikleri yuvarlak kulenin kalıntılarının da yol çalışması sırasında ortadan kalktığını aktarır (1985, s. 333).",caption:""},
 ic:{name:'İçkale',x:25,y:46,images:['deniz.webp?v=20261208','ickale.webp?v=20261208'],text:'Bryer ve Winfield, İçkale’yi denizden yaklaşık 150 metre yüksekte, tepesi düz bir alanda tarif eder. Burada beş yuvarlak kule veya burç bulunduğunu belirtirler (1985, s. 332).',caption:'İçkale’nin iki yönden görünümü · Dron fotoğrafları: Samet Kürkçü.'},
@@ -140,10 +142,11 @@ function selectPlace(button){
  media=p.images.map(src=>({src,caption:p.caption,kind:'Güncel görünüm'}));
  const keys=id==='bati'?['bati','nokta-1','nokta-2']:[id==='duvar789'?'nokta-8':id];
  for(const key of keys){if(archives[key])media.push(archives[key]);}
+ if(p.planLabel)media.push({src:"plan.webp",kind:"Tarihsel plan",caption:"Bryer ve Winfield (1985), şekil 118. Plandaki ifade: “"+p.planLabel+"”."});
  if(!media.length)media.push({crop:[Math.round(p.x*10.56),Math.round(p.y*7.04)],kind:'Tarihsel plan ayrıntısı',caption:'Bryer ve Winfield (1985), şekil 118. İşaretli nokta: '+button.textContent+'.'});
  mediaIndex=0;showMedia();placeView.querySelector('.view-body').scrollTop=0;
- const ring=el('ring');ring.hidden=false;
- Object.assign(ring.style,{left:p.x+'%',top:p.y+'%',width:id==='duvar789'?'15%':'',height:id==='duvar789'?'7%':''});
+ const ring=el('ring');ring.hidden=Boolean(p.planLabel);
+ if(!p.planLabel)Object.assign(ring.style,{left:p.x+'%',top:p.y+'%',width:id==='duvar789'?'15%':'',height:id==='duvar789'?'7%':''});
  if(!placeView.open)placeView.showModal();
 }
 placeButtons.forEach(button=>button.onclick=()=>selectPlace(button));
