@@ -57,7 +57,7 @@ function frame(active=false) {
   $('.app').classList.toggle('working',active);
   $('#research').hidden=true;
   $('#researchText').textContent=active ? work.activity_snapshot.question : '';
-  $('#sectionTitle').textContent=active ? work.activity_snapshot.title : 'TARİHSEL KAYNAK DEĞERLENDİRME';
+  $('#sectionTitle').textContent=active ? work.activity_snapshot.title : 'SOSYAL TARİHİ KEŞFET';
   const stageLabel = active && (stages[work.state.stage] || 'Çalışma tamamlandı');
   if (active) $('#sectionTitle').textContent += ' · '+stageLabel;
   $('#steps').innerHTML=active ? Object.entries(stages).map(([id,name],i)=>
@@ -65,7 +65,7 @@ function frame(active=false) {
 }
 function home() {
   frame();
-  $('#screen').innerHTML='<section class="welcome"><h1>Tarihteki her iz bir şey anlatır.<br>Peki, neyi kanıtlar?</h1><p class="lead">Tarihsel kaynakları sorgula, yorumla, yapay zekâ rehberliğinde yeniden değerlendir.</p><button class="primary" id="start">Sorgulamaya Başla</button></section>';
+  $('#screen').innerHTML='<section class="welcome"><h1>Sosyal Tarihe Açılan Dijital Pencere: Tarihİz</h1><p class="lead">Geçmişte insanlar nasıl yaşar, nasıl giyinir, nerelerde buluşur ve nasıl yolculuk ederdi? Tarihsel kaynakları incele, kendi yorumunu oluştur ve yapay zekânın sorularıyla farklı ayrıntıları keşfet.</p><button class="primary" id="start">Geçmişin Gündelik Yaşamını Keşfet</button></section>';
   $('#start').onclick=()=>run(startSession);
 }
 function storageKey() { return 'tarihiz-anonymous:'+window.TARIHIZ_CONFIG.apiBase; }
@@ -265,3 +265,4 @@ $('#imageScale').oninput=e=>$('#largeSource').style.width=e.target.value+'%';
 $('#closeAbout').onclick=()=>$('#aboutDialog').close();
 home();
 try { if (localStorage.getItem(storageKey())) run(startSession); } catch {}
+

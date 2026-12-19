@@ -1,8 +1,32 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tarihİz · Tarihsel Kaynak Değerlendirme</title><link rel="stylesheet" href="styles.css?v=20261128-mobile-panels"></head><body>
-<div class="app"><aside class="sidebar"><a class="brand" href="index.html" aria-label="Tarihİz ana sayfa"><img src="logo.png" alt="Tarihİz"><span>Yapay Zekâ Destekli Tarihsel Kaynak Değerlendirme Platformu</span></a><div id="sectionTitle" class="section-title"></div><nav id="steps" aria-label="Etkinlik aşamaları"></nav><button id="about" class="about">ⓘ Hakkında</button></aside>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sosyal Tarihe Açılan Dijital Pencere: Tarihİz</title><link rel="stylesheet" href="styles.css?v=20261220-social-history"></head><body>
+<div class="app"><aside class="sidebar"><a class="brand" href="index.html" aria-label="Tarihİz ana sayfa"><img src="logo.png" alt="Tarihİz"><span>Yapay Zekâ Destekli Sosyal Tarih Platformu</span></a><div id="sectionTitle" class="section-title"></div><nav id="steps" aria-label="Etkinlik aşamaları"></nav><button id="about" class="about">ⓘ Hakkında</button><button id="contribute" class="contribute-link">Tarihİz’e Katkıda Bulun</button></aside>
 <main><header class="banner" aria-label="Tarihsel görseller"><div id="slides"></div></header><section id="research" class="research" hidden><span>ARAŞTIRMA SORUSU</span><p id="researchText"></p></section><div id="screen" class="screen"></div><footer><span id="status" role="status"></span><span id="previewNote"></span></footer></main></div>
 
 <dialog id="imageViewer" aria-label="Kaynak görseli"><div class="zoom-tools"><label>Yakınlaştır <input id="imageScale" type="range" min="100" max="600" value="100" step="25"></label><button id="closeViewer">Kapat</button></div><div class="zoom-area"><img id="largeSource" alt=""></div></dialog>
-<dialog id="aboutDialog"><h2>Tarihİz</h2><p>Yapay Zekâ Destekli Tarihsel Kaynak Değerlendirme Platformu</p><p>Sosyal tarihe ilişkin kaynakları incele, ilk yorumunu yaz ve yapay zekânın sorularıyla yeniden değerlendir.</p><p>Yapay zekâ hazır tarihsel cevap vermez; düşünmeni yönlendirici sorularla destekler.</p><p>2027 yılı TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri Yarışması kapsamında proje öğrencileri tarafından geliştirilmiştir.</p><button id="closeAbout">Kapat</button></dialog>
-<script src="config.js"></script><script src="app.js"></script></body></html>
+<dialog id="aboutDialog" aria-labelledby="aboutTitle"><h2 id="aboutTitle">Sosyal Tarihe Açılan Dijital Pencere: Tarihİz</h2>
+<p>Tarihİz, geçmişte insanların nasıl yaşadığını, giyindiğini, bir araya geldiğini ve yolculuk ettiğini görsel ve yazılı kaynaklarla keşfetmeni sağlayan yapay zekâ destekli bir sosyal tarih platformudur.</p>
+<h3>Nasıl çalışır?</h3><p>Kaynağı incele, ilk yorumunu yaz, yapay zekâ ile düşüncelerini sorgula ve son yorumunu oluştur.</p>
+<p>Yapay zekâ, hazır cevaplar vermek yerine yanıtına göre sorular yönelterek yorumunu kaynaklardaki kanıtlarla desteklemene yardımcı olur.</p>
+<p>2027 yılı TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri Yarışması kapsamında proje öğrencisi tarafından geliştirilmiştir.</p>
+<section class="contribution-callout"><h3>Tarihİz’e Katkıda Bulun</h3><p>Geçmişin gündelik yaşamına ışık tutan bir fotoğraf, belge veya konu öneriniz mi var? Tarihİz’in gelişmesine katkıda bulunmak için bizimle paylaşabilirsiniz.</p><button id="contributeFromAbout">Öneri veya Kaynak Paylaş</button></section>
+<button id="closeAbout">Kapat</button></dialog>
+<dialog id="contributionDialog" aria-labelledby="contributionTitle"><h2 id="contributionTitle">Tarihİz’e Katkıda Bulun</h2>
+<p>Konu öneriniz veya kaynağınız incelenmek üzere proje ekibine iletilir. Gönderiler otomatik olarak yayımlanmaz.</p>
+<form id="contributionForm">
+<label for="contributionKind">Ne paylaşmak istersiniz?</label><select id="contributionKind" name="kind"><option value="topic">Konu önerisi</option><option value="source">Fotoğraf veya belge</option></select>
+<label for="contributionTitleInput">Başlık</label><input id="contributionTitleInput" name="title" maxlength="160" required>
+<div class="contribution-grid"><div><label for="contributionPlace">Yer (isteğe bağlı)</label><input id="contributionPlace" name="place" maxlength="160"></div><div><label for="contributionPeriod">Tarih veya dönem (biliniyorsa)</label><input id="contributionPeriod" name="period" maxlength="160" placeholder="Bilinmiyorsa boş bırakabilirsiniz"></div></div>
+<label for="contributionDescription">Kısa açıklama</label><textarea id="contributionDescription" name="description" maxlength="4000" rows="4" required></textarea>
+<div id="sourceContributionFields" hidden>
+<label for="contributionFile">Fotoğraf veya belge yükle</label><input id="contributionFile" name="file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><p class="field-help">JPG, PNG, WebP veya PDF · En fazla 5 MB. Dosya yerine bağlantı da paylaşabilirsiniz.</p>
+<label for="contributionUrl">Kaynak bağlantısı</label><input id="contributionUrl" name="source_url" type="url" placeholder="https://" maxlength="2000">
+<label for="contributionProvenance">Kaynağın alındığı kişi, kurum, arşiv veya yayın</label><input id="contributionProvenance" name="provenance" maxlength="600" placeholder="Bilinmiyorsa belirtiniz">
+<label class="check-label"><input type="checkbox" name="rights" id="contributionRights">Bu içeriği paylaşma hakkım veya iznim var.</label></div>
+<label for="contributionName">Adınız (isteğe bağlı)</label><input id="contributionName" name="name" maxlength="120" autocomplete="name">
+<label for="contributionContact">E-posta adresiniz (isteğe bağlı)</label><input id="contributionContact" name="contact" type="email" maxlength="254" autocomplete="email">
+<p class="field-help">İletişim bilgisi yalnızca katkınız hakkında size ulaşmak için kullanılır ve herkese gösterilmez. Özel kişisel bilgiler veya izin alınmamış kişisel belgeler paylaşmayınız.</p>
+<div class="row"><button class="primary" type="submit" id="sendContribution">Katkımı Gönder</button><button type="button" id="closeContribution">Kapat</button></div>
+</form><p id="contributionStatus" role="status" aria-live="polite"></p></dialog>
+<script src="config.js"></script><script src="app.js?v=20261220-social-history"></script><script src="contributions.js?v=20261220-social-history"></script></body></html>
+

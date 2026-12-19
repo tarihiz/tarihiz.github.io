@@ -70,3 +70,24 @@
 .source-choices button:focus-visible{outline:3px solid #c5a45f;outline-offset:3px}
 
 .companion-source{border-top:1px solid #d7c9ae;margin-top:24px;padding-top:20px}.source-excerpt{font-size:18px;line-height:1.75;padding:16px;background:#f5efdf}.source-excerpt p{margin:0 0 14px}
+
+
+/* Social-history introduction and optional contributions, separate from study flow. */
+.contribute-link{border:0;background:transparent;color:#ead6a8;text-align:left;padding:10px 8px;font-size:14px;flex-shrink:0}
+.contribute-link:hover:not(:disabled){background:#244651;color:white}
+#aboutDialog,#contributionDialog{max-height:90dvh;overflow:auto}
+.contribution-callout{border-top:1px solid var(--line);margin:22px 0;padding-top:20px}
+#contributionForm{display:grid;gap:10px}#contributionForm label{margin-top:8px}
+#contributionForm select{font:inherit;padding:12px;width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:9px}
+.contribution-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#sourceContributionFields[hidden]{display:none}.check-label{display:flex;align-items:flex-start;gap:10px}.check-label input{width:auto;margin:4px 0;flex-shrink:0}
+#contributionStatus{white-space:pre-line;overflow-wrap:anywhere;margin-top:15px}
+#contributionStatus[data-error=true]{color:#a43d2d}
+.welcome{max-height:100%;flex-shrink:1}.welcome .lead{font-size:clamp(18px,1.45vw,24px)}.welcome .primary{font-size:clamp(18px,1.5vw,24px)}
+@media(max-width:760px){
+.sidebar{grid-template-columns:100px 1fr auto;max-height:none}.brand,.working .brand{width:100px;height:auto;min-height:78px;gap:3px;padding:5px}.brand img{flex:none;height:42px;width:90%}.brand span{display:block;font:600 10px/1.2 Georgia,serif}
+.contribute-link{grid-column:2/-1;grid-row:2;padding:4px 6px;text-align:right;font-size:12px}.sidebar nav,.working nav{grid-row:3}
+.welcome h1{font-size:24px}.welcome .primary{padding:13px 16px}.contribution-grid{grid-template-columns:1fr}
+/* The question scrolls away with the page, leaving all source/answer content reachable. */
+body{overflow:auto}.app{height:auto;min-height:100dvh;overflow:visible}.screen:has(.topic-work){overflow:visible;display:block}.mobile-topic-heading{max-height:none;overflow:visible}.topic-work{overflow:visible}.screen{overflow:visible;flex:none}.welcome{overflow:visible;margin:0 auto}.full-panel{min-height:180px}.pane-body{overscroll-behavior:auto}main{flex:none}.sidebar{flex:none}
+}
