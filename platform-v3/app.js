@@ -57,7 +57,7 @@ function frame(active=false) {
   $('.app').classList.toggle('working',active);
   $('#research').hidden=true;
   $('#researchText').textContent=active ? work.activity_snapshot.question : '';
-  $('#sectionTitle').textContent=active ? work.activity_snapshot.title : 'SOSYAL TARİHİ KEŞFET';
+  $('#sectionTitle').textContent=active ? work.activity_snapshot.title : '';
   const stageLabel = active && (stages[work.state.stage] || 'Çalışma tamamlandı');
   if (active) $('#sectionTitle').textContent += ' · '+stageLabel;
   $('#steps').innerHTML=active ? Object.entries(stages).map(([id,name],i)=>
@@ -65,7 +65,7 @@ function frame(active=false) {
 }
 function home() {
   frame();
-  $('#screen').innerHTML='<section class="welcome"><h1>Sosyal Tarihe Açılan Dijital Pencere: Tarihİz</h1><p class="lead">Geçmişte insanlar nasıl yaşar, nasıl giyinir, nerelerde buluşur ve nasıl yolculuk ederdi? Tarihsel kaynakları incele, kendi yorumunu oluştur ve yapay zekânın sorularıyla farklı ayrıntıları keşfet.</p><button class="primary" id="start">Geçmişin Gündelik Yaşamını Keşfet</button></section>';
+  $('#screen').innerHTML='<section class="welcome"><h1>Sosyal Tarihe Açılan Dijital Pencere: Tarihİz</h1><p class="lead"><strong>Tarih, yalnızca savaşlardan ve siyasi olaylardan mı ibarettir?</strong></p><p class="lead">Hayır! Geçmişin bir de gündelik yaşamda saklı hikâyeleri vardır. Sosyal tarih, bu hikâyeleri görünür kılar. Tarihİz ile geçmişe bu pencereden bak.</p><p>Tarihsel kaynakları incele, ilk değerlendirmeni yap, yapay zekâ ile sorgula ve son değerlendirmeni yap!</p><button class="primary" id="start">Başla</button></section>';
   $('#start').onclick=()=>run(startSession);
 }
 function storageKey() { return 'tarihiz-anonymous:'+window.TARIHIZ_CONFIG.apiBase; }
