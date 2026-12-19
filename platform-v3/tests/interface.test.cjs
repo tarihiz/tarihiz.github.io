@@ -154,8 +154,10 @@ test('Tarayıcı oturumu yenilenir, son yanıtta tamamlanma açılır, yeni kat�
  assert.doesNotMatch(el('#screen').innerHTML,/Ankete Katıl|Katılım kodun/);
  await topic.onclick();el('#response').value='son';await action.onclick();
  assert.match(el('#screen').innerHTML,/Sorgulamayı Tamamladın/);assert.match(el('#screen').innerHTML,/Ankete Katıl/);
- // Fresh JS runtime, same localStorage: automatic resume to completion, without code input.
+ // Fresh runtime shows the introduction; clicking start resumes the same saved identity.
  const renewed={...ctx};vm.runInNewContext(code,renewed);await new Promise(setImmediate);
+ assert.equal(sessions,1);assert.match(el('#screen').innerHTML,/Sosyal Tarihe Açılan Dijital Pencere/);
+ await el('#start').onclick();
  assert.equal(sessions,2);assert.equal([...saved.values()][0],credential);
  assert.match(el('#screen').innerHTML,/Sorgulamayı Tamamladın/);
  await el('#newParticipant').onclick();assert.equal(logouts,1);assert.equal(saved.size,0);
