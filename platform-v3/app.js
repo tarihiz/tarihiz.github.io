@@ -264,5 +264,5 @@ $('#closeViewer').onclick=()=>$('#imageViewer').close();
 $('#imageScale').oninput=e=>$('#largeSource').style.width=e.target.value+'%';
 $('#closeAbout').onclick=()=>$('#aboutDialog').close();
 home();
-try { if (localStorage.getItem(storageKey())) run(startSession); } catch {}
+// Always show the introduction. The start button resumes the saved anonymous session.
 
