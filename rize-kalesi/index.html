@@ -5,7 +5,7 @@
 [hidden]{display:none!important}
 .welcome{position:relative;isolation:isolate;overflow:hidden;margin:24px 0;border-radius:12px;background:#19392f;color:#fffaf0;padding:clamp(28px,6vw,80px);min-height:min(650px,78vh);display:grid;align-content:end}
 .welcome::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,22,17,.83),rgba(6,22,17,.48) 55%,transparent 86%),transparent}
-.welcome video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% center;z-index:-2;pointer-events:none}.welcome{background:#19392f url("https://ercankocan.github.io/rize-kalesi/kapak.webp") center/cover}.welcome h1{max-width:100%;color:inherit;font:normal clamp(35px,4.8vw,65px)/1.08 Georgia,serif;letter-spacing:-.025em;margin:0;text-wrap:balance}
+.welcome video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% center;z-index:-2;pointer-events:none}.welcome{background:#19392f url("kale-gecisi.webp") center/cover}.welcome h1{max-width:100%;color:inherit;font:normal clamp(35px,4.8vw,65px)/1.08 Georgia,serif;letter-spacing:-.025em;margin:0;text-wrap:balance}
 .welcome h1 small{display:block;max-width:34em;margin:16px 0 0;font:normal clamp(19px,2vw,27px)/1.35 Georgia,serif;letter-spacing:normal;text-wrap:balance}
 .welcome p{max-width:48ch;color:#fffaf0;margin:26px 0 18px}
 .welcome-actions{display:flex;flex-wrap:wrap;gap:12px}
@@ -23,9 +23,26 @@
 .tourHead h2{margin:0}.tourLink{font-size:15px;background:#164439;color:white}
 #classic{border:1px solid #cdd4cc;border-radius:9px;padding:16px}#classic summary{cursor:pointer}
 @media(max-width:600px){.welcome h1{font-size:clamp(21px,5.8vw,28px)}.welcome{padding:26px 18px}.tabs{flex-wrap:wrap}#tour{height:78dvh}}
+.welcome{background-position:68% center;padding:clamp(34px,4.5vw,66px);min-height:clamp(590px,51.75vw,686px)}
+.welcome video{object-position:68% center}
+.welcome::before{background:linear-gradient(90deg,rgba(3,22,18,.92),rgba(9,29,23,.76) 31%,rgba(9,29,23,.36) 53%,transparent 72%),linear-gradient(0deg,#03191363,transparent 43%)}
+.welcome h1{font-size:clamp(26px,2.85vw,38px);max-width:53%;line-height:1.14}
+.welcome p{max-width:min(45ch,49%);margin:22px 0;color:#faf9f0}
+#filmSwitch{position:absolute;right:17px;bottom:17px;display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid #ffffff70;border-radius:50%;background:#071e1cb8;color:white}
+#filmSwitch:focus-visible{outline:3px solid #ffe4a3}
+#filmSwitch svg{width:19px;height:19px;fill:currentColor}
+@media(max-width:850px){
+.welcome{padding:clamp(180px,43vw,320px) 6% 32px;background-color:#102e27;background-size:100% auto;background-position:center top;background-repeat:no-repeat;min-height:0}
+.welcome video{height:auto;aspect-ratio:16/9}
+.welcome::before{background:linear-gradient(180deg,transparent 23vw,#102e27 51.7vw)}
+.welcome h1,.welcome p{max-width:100%}
+.welcome h1{font-size:clamp(21px,4.1vw,30px)}
+.welcome p{font-size:16px;margin:18px 0}
+#filmSwitch{top:12px;right:12px}
+}
 </style></head><body><header><b>RİZE KALESİ</b></header><main>
 <section class="welcome" id="welcome">
-<video id="coverfilm" muted loop playsinline aria-hidden="true" poster="https://ercankocan.github.io/rize-kalesi/kapak.webp"></video>
+<video id="coverfilm" muted loop playsinline aria-hidden="true" poster="kale-gecisi.webp"></video><button id="filmSwitch" hidden type="button" aria-label="Videoyu duraklat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
 <h1>Mekânsal Bütünlüğünü Yitirmiş Tarihî Yapıların Dijital Kültürel Mirasa Dönüştürülmesinde Disiplinler Arası Bir Yaklaşım: <strong>Rize Kalesi Örneği</strong></h1>
 <p id="intro">İçkale’den kıyıya uzanan surları takip et. Dört dönemde aynı noktaya bakarak nelerin değiştiğini keşfet.</p><p id="study" hidden>İlk kez katılıyorsan ön testi tamamla. Ardından bu sayfaya dön ve aynı katılım koduyla platforma gir.</p>
 <div class="welcome-actions"><a hidden id="pretest" href="https://forms.gle/DacPp6SzEcdJG2SS7" target="_blank" rel="noopener">Ön teste katıl</a><button id="enter" type="button" aria-controls="learning">Platforma katıl</button></div>
@@ -73,12 +90,23 @@ el('planagain').onclick=()=>{el('big').src=docs[0][3];el('big').alt=docs[0][2];e
 el('classic').ontoggle=()=>{if(el('classic').open&&!castle.hasAttribute('src')){castle.src='https://ercankocan.github.io/rize-kalesi/kale.glb';castle.setAttribute('src',castle.src);import('https://ercankocan.github.io/rize-kalesi/viewer.js').catch(()=>el('loadmsg').textContent='Önceki model yüklenemedi.')}};
 const film=el('coverfilm');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-function playCover(){
- if(motion.matches || document.hidden || el('welcome').hidden){film.pause();return;}
- if(!film.hasAttribute('src')) film.src='https://ercankocan.github.io/rize-kalesi/kapak.mp4';
- film.play().catch(()=>{});
+let pausedByUser=motion.matches;
+const control=el('filmSwitch');
+function playbackState(){
+ const label=film.paused?'Videoyu oynat':'Videoyu duraklat';
+ control.setAttribute('aria-label',label);control.title=label;
+ control.querySelector('path').setAttribute('d',film.paused?'M6 3v18l15-9z':'M6 4h4v16H6zM14 4h4v16h-4z');
 }
-motion.addEventListener('change', playCover);
+film.addEventListener('play',playbackState);film.addEventListener('pause',playbackState);
+film.addEventListener('error',()=>control.hidden=true);
+control.hidden=false;playbackState();
+control.onclick=()=>{pausedByUser=!film.paused;playCover()};
+function playCover(){
+ if(pausedByUser || document.hidden || el('welcome').hidden){film.pause();return;}
+ if(!film.hasAttribute('src')) film.src='kale-gecisi.mp4';
+ film.play().catch(playbackState);
+}
+motion.addEventListener('change',()=>{pausedByUser=motion.matches;playCover()});
 document.addEventListener('visibilitychange', playCover);
 playCover();
 if(new URLSearchParams(location.search).get('pilot')==='1'){
