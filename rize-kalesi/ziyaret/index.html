@@ -25,13 +25,13 @@ cite{font:normal .9em system-ui;color:#32604e}.story{display:grid;grid-template-
 <nav class="grid" aria-label="Rehber bölümleri">
 <a class="tile" href="#tarih"><img src="deniz.webp" alt=""><div class="desc"><div class="title"><h3>Kalenin Tarihi</h3><b aria-hidden="true">→</b></div><p>Geçmişte nasıldı?</p></div></a>
 <a class="tile" href="#bugun"><img src="alan.jpg" alt=""><div class="desc"><div class="title"><h3>Geçmişten Günümüze</h3><b aria-hidden="true">→</b></div><p>Bugüne ne kaldı?</p></div></a>
-<a class="tile" href="#gezi"><img src="gezi.jpg" alt=""><div class="desc"><div class="title"><h3>Tarihe Yolculuk</h3><b aria-hidden="true">→</b></div><p>Geçmişte orada olsaydım ne görürdüm?</p></div></a></nav>
+<a class="tile" href="#gezi"><img src="gezi.jpg" alt=""><div class="desc"><div class="title"><h3>Tarihe Sanal Yolculuk</h3><b aria-hidden="true">→</b></div><p>Kaleyi dört farklı dönemde 3B olarak gezin.</p></div></a></nav>
 <footer><details><summary>Proje hakkında</summary><p>Bu rehber, 2027 yılı TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri Yarışması kapsamında Rize Fatma-Nuri Erkan Bilim ve Sanat Merkezi öğrencileri tarafından yürütülen “Mekânsal Bütünlüğünü Yitirmiş Tarihî Yapıların Dijital Kültürel Mirasa Dönüştürülmesinde Disiplinler Arası Bir Yaklaşım: Rize Kalesi Örneği” projesi için hazırlanmıştır.</p><p><b>Proje öğrencileri</b><br>Mert Muharrem Uzunsakal, Nazlı Yıldırım ve Tuğçe Aksoy</p><p><b>Proje danışmanı</b><br>Ercan Koçan</p></details><details><summary>Kaynakça</summary><ul class="refs">
 <li>Bostan, İ. (2008). Rize. <i>TDV İslâm Ansiklopedisi</i> (Cilt 35, ss. 147–150). Türkiye Diyanet Vakfı. <a href="https://islamansiklopedisi.org.tr/rize">Maddeyi oku ↗</a></li>
 <li>Bryer, A., &amp; Winfield, D. (1985). <i>The Byzantine monuments and topography of the Pontos</i> (Cilt 1–2). Dumbarton Oaks Research Library and Collection.</li>
 <li>Güveloğlu, A. (2020). Rize’nin Eski Çağ tarihi araştırmalarında karşılaşılan bazı sorunlar üzerine notlar. B. G. Erol, A. Güveloğlu &amp; E. Kul (Ed.), <i>Başlangıçtan 19. yüzyıla Rize tarihi</i> içinde (ss. 23–34). Recep Tayyip Erdoğan Üniversitesi Yayınları.</li>
 <li>Kul, E. (2018). Rize Kalesi. <i>Karadeniz Araştırmaları, 15</i>(58), 26–49. <a href="https://dergipark.org.tr/tr/pub/karadearas/article/1071612">Makaleyi oku ↗</a></li>
-<li>Prokopios [Procopius]. (1940). <i>Buildings</i> (H. B. Dewing &amp; G. Downey, Çev.). Harvard University Press. <a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Procopius/Buildings/3%2A.html#7">3. kitap, 7. bölüm ↗</a></li></ul><p>Kürkçü, S. (2021, 25 Mart). <a href="https://sketchfab.com/3d-models/rize-kalesi-4e051f88b27348e4836e8dedce16d471"><i>Rize Kalesi</i></a> [3B model]. Sketchfab.</p><p>Dron fotoğrafı Samet Kürkçü’ye aittir. Proje ekibi Google Earth ve Airbus uydu görüntüsü üzerine 1985 planını yerleştirdi, alan kullanımını çizdi ve sanal geziyi hazırladı. Dönem sahneleri kısmen temsilidir.</p></details><p hidden id="visit-total" aria-live="polite">Karekod ziyaret sayısı şu anda gösterilemiyor.</p>
+<li>Prokopios [Procopius]. (1940). <i>Buildings</i> (H. B. Dewing &amp; G. Downey, Çev.). Harvard University Press. <a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Procopius/Buildings/3%2A.html#7">3. kitap, 7. bölüm ↗</a></li></ul><p>Kürkçü, S. (2021, 25 Mart). <a href="https://sketchfab.com/3d-models/rize-kalesi-4e051f88b27348e4836e8dedce16d471"><i>Rize Kalesi</i></a> [3B model]. Sketchfab.</p><p>Dron fotoğrafı Samet Kürkçü’ye aittir. Proje ekibi Google Earth ve Airbus uydu görüntüsü üzerine 1985 planını yerleştirdi, alan kullanımını çizdi ve sanal geziyi hazırladı. Dönem sahneleri kısmen temsilidir.</p></details><p id="visit-total" aria-live="polite" title="Aynı sekmede sayfayı yenilemek yeni bir ziyaret sayılmaz.">Ziyaretçi sayısı yükleniyor…</p>
 <details><summary>Görüş paylaş</summary><form id="feedback"><label for="msg">Rehber hakkında ne düşünüyorsunuz?</label><textarea id="msg" rows="3" required maxlength="1200" placeholder="İsim yazmadan paylaşabilirsiniz."></textarea><button id="send" disabled>Görüşümü gönder</button><small id="reply" role="status"></small></form></details></footer>
 </section>
 <article hidden id="tarih"><div class="eyebrow">Geçmişte nasıldı?</div><h2>Kalenin Tarihi</h2>
@@ -70,7 +70,7 @@ cite{font:normal .9em system-ui;color:#32604e}.story{display:grid;grid-template-
 <div class="row" style="margin:32px 0 14px"><h3>Bugünkü İçkale’yi 3B inceleyin</h3><button id="switch">3B modeli aç</button></div>
 <div class="photo"><img loading="lazy" id="drone" src="deniz.webp" alt="İçkale’den Rize kıyısına bakış"><iframe id="current" hidden title="Samet Kürkçü’nün Rize Kalesi modeli" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe></div>
 <p>3B model ve dron fotoğrafı · <a href="https://sketchfab.com/3d-models/rize-kalesi-4e051f88b27348e4836e8dedce16d471" target="_blank" rel="noopener">Samet Kürkçü, Sketchfab ↗</a></p><a class="btn" href="#bas">← Ana sayfaya dön</a></article>
-<article id="gezi" hidden><iframe id="trip" allow="fullscreen" allowfullscreen title="Tarihe Yolculuk · Dört dönemde Rize Kalesi"></iframe><div class="row"><a class="btn" href="#bas">← Ana sayfaya dön</a><a target="_blank" rel="noopener" href="../yolculuk-v9.html">Yeni sekmede aç ↗</a></div></article></main>
+<article id="gezi" hidden><iframe id="trip" allow="fullscreen" allowfullscreen title="Tarihe Sanal Yolculuk · Dört dönemde Rize Kalesi"></iframe><div class="row"><a class="btn" href="#bas">← Ana sayfaya dön</a><a target="_blank" rel="noopener" href="../yolculuk-v9.html">Yeni sekmede aç ↗</a></div></article></main>
 <script>
 const el=id=>document.getElementById(id),film=el('film'),motion=matchMedia('(prefers-reduced-motion: reduce)');
 let paused=motion.matches;
@@ -123,25 +123,29 @@ async function showVisitTotal(){
   const response=await rpc('rk_karekod_toplami',{});
   const count=await response.json();
   if(Number.isSafeInteger(count)&&count>=0){
-   el('visit-total').textContent='Karekod bağlantısı üzerinden ziyaret sayısı: '+count.toLocaleString('tr-TR');
+   el('visit-total').textContent='Ziyaretçi sayısı: '+count.toLocaleString('tr-TR');
    el('visit-total').hidden=false;
   }
- }catch{/* Toplam okunamazsa görüş formu kullanılabilir. */}
+  else throw Error('count');
+ }catch{el('visit-total').textContent='Ziyaretçi sayısı şu anda gösterilemiyor.'}
 }
 let visit;
 async function start(){
- if(location.hostname!=='tarihiz.github.io'){el('reply').textContent='Görüş gönderimi ziyaretçi rehberinin yayındaki sürümünde kullanılabilir.';return}
- try{
- visit=sessionStorage.getItem('rk-visit')||crypto.randomUUID();sessionStorage.setItem('rk-visit',visit);
- el('send').disabled=false;el('reply').textContent='';
- if(new URLSearchParams(location.search).get('kaynak')==='karekod'){
-  try{await rpc('rk_karekod_kaydet',{oturum:visit})}
-  catch{el('visit-total').textContent='Karekod ziyaret sayısı şu anda gösterilemiyor.';return}
- }
+ if(location.hostname!=='tarihiz.github.io'){el('visit-total').hidden=true;el('reply').textContent='Görüş gönderimi ziyaretçi rehberinin yayındaki sürümünde kullanılabilir.';return}
+ try {
+  try {visit=sessionStorage.getItem('rk-visit')} catch {}
+  if(!visit){
+   visit=crypto.randomUUID();
+   try {sessionStorage.setItem('rk-visit',visit)} catch {}
+  }
+  el('send').disabled=false;el('reply').textContent='';
+  // 21.12.2026 öncesi 8 oturum. Eski RPC adları korunur, tüm kaynaklar aynı oturum sayacına gider.
+  await rpc('rk_karekod_kaydet',{oturum:visit});
+ }catch{if(!visit)el('reply').textContent='Görüş gönderimi şu anda kullanılamıyor.'}
  await showVisitTotal();
- }catch{el('reply').textContent='Görüş gönderimi şu anda kullanılamıyor.'}
 }
-start();
+if(document.prerendering)document.addEventListener('prerenderingchange',start,{once:true});
+else start();
 el('feedback').onsubmit=async e=>{e.preventDefault();const value=el('msg').value.trim();if(!value||!visit)return;el('send').disabled=true;
  try{await rpc('rk_ziyaret',{oturum:visit,kaynak:'dogrudan'});await rpc('rk_gorus',{oturum:visit,metin:value});el('msg').value='';el('reply').textContent='Teşekkür ederiz. Görüşünüz proje ekibine ulaştı.'}catch{el('reply').textContent='Görüşünüz kaydedilemedi. Yeniden deneyebilirsiniz.'}finally{el('send').disabled=false}};
 
