@@ -68,16 +68,30 @@ html[dir=rtl] #msg{text-align:right}
 @media(max-width:365px){.brand svg{display:none}.brand{font-size:16px}#lang button{padding:0 7px}}
 
 .directions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;padding:22px 0;border-top:1px solid #d7dbd0}
-.directions h2,.protect h2{font-size:clamp(23px,2.25vw,30px);line-height:1.2}
+.directions h2{font-size:clamp(23px,2.25vw,30px);line-height:1.2}
 .directions small{display:block;color:#50655d;margin-top:5px}
 .directions nav{display:flex;gap:10px;flex-wrap:wrap}
 .directions a{display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;padding:11px 17px;border:1px solid #abc4b4;background:#edf2e9;border-radius:25px;font-weight:600;font-size:15px}
 .directions a:hover{background:#164438;color:white}
 .directions svg{width:19px;height:19px;flex:none}
-.protect{padding:24px 16px;margin:0 0 32px;text-align:center;background:#e7eee2;border-radius:16px}
-.protect p{color:#395848;margin-top:7px}
-@media(max-width:700px){.directions nav,.directions a{width:100%}.directions nav{gap:8px}.directions a{padding:12px 10px}.protect p{font-size:15px}}
-</style></style>
+
+
+@media(max-width:700px){.directions nav,.directions a{width:100%}.directions nav{gap:8px}.directions a{padding:12px 10px}}
+
+#izler{margin:0 auto 32px;box-sizing:border-box;width:min(100%,1210px);min-height:118px;display:grid;align-content:center;justify-items:center;gap:8px;padding:14px 18px 16px;border-radius:14px;background:linear-gradient(100deg,#e6eee4,#f1f4e9 50%,#e6eee4);text-align:center;color:#103e35}
+#izler h2{font:400 clamp(23px,3.1vw,32px)/1.12 Georgia,'Times New Roman',serif;letter-spacing:-.025em;margin:0;text-wrap:balance}
+#izler p{margin:0;color:#324f46;font:400 clamp(14px,1.4vw,16px)/1.42 'Segoe UI',Arial,sans-serif;text-wrap:balance}
+#izler i{width:min(246px,58%);height:7px;display:grid;place-items:center;background:linear-gradient(90deg,transparent,#bd903b 43%,transparent 48% 52%,#bd903b 57%,transparent) center/100% 1px no-repeat}
+#izler i:after{content:'';width:6px;height:6px;transform:rotate(45deg);background:#b78a3a}
+#izler span{display:inline-block}
+@media(prefers-reduced-motion:no-preference){
+#izler.aktif span{animation:izlerBelir .84s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--n)*.11s)}
+#izler.aktif i{animation:izlerCiz 1s ease .42s both}
+#izler.aktif p{animation:izlerBelir 1s ease .84s both}
+}
+@keyframes izlerBelir{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes izlerCiz{from{clip-path:inset(0 50%);opacity:0}to{clip-path:inset(0);opacity:1}}
+</style>
 <header><a class="brand" href="#bas"><svg viewBox="0 0 50 42" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 38H48M6 38V16H4V7H8V11H12V7H16V16H14V38M36 38V16H34V7H38V11H42V7H46V16H44V38M14 21H36M20 38V31a5 5 0 0 1 10 0V38M18 21V13H32V21M25 13V2L35 5L25 8"/></svg>Rize Kalesi</a><small id="tag">Ziyaretçi rehberi</small><a class="btn" id="back" href="#bas" hidden>← Ana sayfaya dön</a><nav id="lang" aria-label="Dil seçimi"><button lang="tr" aria-label="Türkçe">TR</button><button lang="en" aria-label="English">EN</button><button lang="ar" dir="rtl">العربية</button></nav></header>
 <main>
 <section id="bas">
@@ -99,7 +113,7 @@ html[dir=rtl] #msg{text-align:right}
 <li>Kul, E. (2018). Rize Kalesi. <i>Karadeniz Araştırmaları, 15</i>(58), 26–49. <a href="https://dergipark.org.tr/tr/pub/karadearas/article/1071612">Makaleyi oku ↗</a></li>
 <li>Prokopios [Procopius]. (1940). <i>Buildings</i> (H. B. Dewing &amp; G. Downey, Çev.). Harvard University Press. <a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Procopius/Buildings/3%2A.html#7">3. kitap, 7. bölüm ↗</a></li></ul><p>Kürkçü, S. (2021, 25 Mart). <a href="https://sketchfab.com/3d-models/rize-kalesi-4e051f88b27348e4836e8dedce16d471"><i>Rize Kalesi</i></a> [3B model]. Sketchfab.</p><p>Dron fotoğrafı Samet Kürkçü’ye aittir. Proje ekibi Google Earth ve Airbus uydu görüntüsü üzerine 1985 planını yerleştirdi, alan kullanımını çizdi ve sanal geziyi hazırladı. Dönem sahneleri kısmen temsilidir.</p></details><p id="visit-total" aria-live="polite" title="Aynı sekmede sayfayı yenilemek yeni bir ziyaret sayılmaz.">Ziyaretçi sayısı yükleniyor…</p>
 <details><summary>Görüş paylaş</summary><form id="feedback"><label for="msg">Rehber hakkında ne düşünüyorsunuz?</label><textarea id="msg" rows="3" required maxlength="1200" placeholder="İsim yazmadan paylaşabilirsiniz."></textarea><button id="send" disabled>Görüşümü gönder</button><small id="reply" role="status"></small></form></details></footer>
-<section class="protect"><h2>Geçmişin izlerini birlikte koruyalım.</h2><p>Bugün gördüğümüz her taş, geçmişten geleceğe taşınan bir hatıradır.</p></section>
+<section id="izler" lang="tr" dir="ltr"><h2><span style="--n:0">Geçmişin</span> <span style="--n:1">izlerini</span> <span style="--n:2">birlikte</span> <span style="--n:3">koruyalım.</span></h2><i aria-hidden="true"></i><p>Rize Kalesi’nin günümüze ulaşan her parçası, geçmişten geleceğe taşınan kültürel ve tarihî bir mirastır.</p></section>
 </section>
 <article hidden id="tarih"><div class="eyebrow">Geçmişte nasıldı?</div><h2>Kalenin Tarihi</h2>
 <div class="story">
@@ -294,8 +308,6 @@ window.addEventListener('hashchange',()=>viewer.close());
 dict.set('Yol tarifi Google Haritalar’da açılır.', ['Directions open in Google Maps.','تُفتح الاتجاهات في خرائط Google.']);
 dict.set('İçkale’ye yol tarifi',['Directions to the citadel','الاتجاهات إلى القلعة الداخلية']);
 dict.set('9 numaralı kuleye yol tarifi',['Directions to Tower 9','الاتجاهات إلى البرج رقم 9']);
-dict.set('Geçmişin izlerini birlikte koruyalım.', ['Let’s protect the traces of the past together.','لنحافظ معًا على آثار الماضي.']);
-dict.set('Bugün gördüğümüz her taş, geçmişten geleceğe taşınan bir hatıradır.', ['Every stone we see today carries a memory from the past into the future.','كل حجر نراه اليوم يحمل ذكرى من الماضي إلى المستقبل.']);
 const links=[];
 const walker=document.createTreeWalker(document,NodeFilter.SHOW_TEXT);
 while(walker.nextNode()){
@@ -339,5 +351,18 @@ for(const b of document.querySelectorAll('#lang button'))b.onclick=()=>{
  applyLanguage()
 };
 applyLanguage();
-</script></html>
+</script><script>
+(()=>{
+ const banner=document.getElementById('izler');
+ if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry])=>banner.classList.toggle('aktif',entry.intersectionRatio>=.25),{threshold:.25}).observe(banner);
+ }
+ banner.addEventListener('click',()=>{
+  banner.classList.remove('aktif');
+  void banner.offsetWidth;
+  banner.classList.add('aktif');
+ });
+})();
+</script>
+</html>
 
