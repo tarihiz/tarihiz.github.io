@@ -66,6 +66,17 @@ html[dir=rtl] #msg{text-align:right}
  #gezi .row{font-size:13px}
 }
 @media(max-width:365px){.brand svg{display:none}.brand{font-size:16px}#lang button{padding:0 7px}}
+
+.directions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;padding:22px 0;border-top:1px solid #d7dbd0}
+.directions h2,.protect h2{font-size:clamp(23px,2.25vw,30px);line-height:1.2}
+.directions small{display:block;color:#50655d;margin-top:5px}
+.directions nav{display:flex;gap:10px;flex-wrap:wrap}
+.directions a{display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;padding:11px 17px;border:1px solid #abc4b4;background:#edf2e9;border-radius:25px;font-weight:600;font-size:15px}
+.directions a:hover{background:#164438;color:white}
+.directions svg{width:19px;height:19px;flex:none}
+.protect{padding:24px 16px;margin:0 0 32px;text-align:center;background:#e7eee2;border-radius:16px}
+.protect p{color:#395848;margin-top:7px}
+@media(max-width:700px){.directions nav,.directions a{width:100%}.directions nav{gap:8px}.directions a{padding:12px 10px}.protect p{font-size:15px}}
 </style></style>
 <header><a class="brand" href="#bas"><svg viewBox="0 0 50 42" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 38H48M6 38V16H4V7H8V11H12V7H16V16H14V38M36 38V16H34V7H38V11H42V7H46V16H44V38M14 21H36M20 38V31a5 5 0 0 1 10 0V38M18 21V13H32V21M25 13V2L35 5L25 8"/></svg>Rize Kalesi</a><small id="tag">Ziyaretçi rehberi</small><a class="btn" id="back" href="#bas" hidden>← Ana sayfaya dön</a><nav id="lang" aria-label="Dil seçimi"><button lang="tr" aria-label="Türkçe">TR</button><button lang="en" aria-label="English">EN</button><button lang="ar" dir="rtl">العربية</button></nav></header>
 <main>
@@ -77,6 +88,7 @@ html[dir=rtl] #msg{text-align:right}
 <a class="tile" href="#tarih"><span class="archiveCover" aria-hidden="true"><canvas></canvas><canvas></canvas><canvas></canvas></span><div class="desc"><div class="title"><h3>Kalenin Tarihi</h3><b aria-hidden="true">→</b></div><p>Geçmişte nasıldı?</p></div></a>
 <a class="tile" href="#bugun"><img src="alan.jpg" alt=""><div class="desc"><div class="title"><h3>Geçmişten Günümüze</h3><b aria-hidden="true">→</b></div><p>Bugüne ne kaldı?</p></div></a>
 <a class="tile" href="#gezi"><img src="gezi.jpg" alt=""><div class="desc"><div class="title"><h3>Tarihe Sanal Yolculuk</h3><b aria-hidden="true">→</b></div><p>Kaleyi dört farklı dönemde 3B olarak gezin.</p></div></a></nav>
+<section class="directions" aria-labelledby="directionsTitle"><div><h2 id="directionsTitle">Kaleye nasıl gidilir?</h2><small>Yol tarifi Google Haritalar’da açılır.</small></div><nav aria-labelledby="directionsTitle"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=41.02753566%2C40.51031216" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><span>İçkale’ye yol tarifi</span><span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=41.03021514%2C40.51304520" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><span>9 numaralı kuleye yol tarifi</span><span aria-hidden="true">↗</span></a></nav></section>
 <footer><details><summary>Proje hakkında</summary><p>Bu rehber, 2027 yılı TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri Yarışması kapsamında Rize Fatma-Nuri Erkan Bilim ve Sanat Merkezi öğrencileri tarafından yürütülen “Mekânsal Bütünlüğünü Yitirmiş Tarihî Yapıların Dijital Kültürel Mirasa Dönüştürülmesinde Disiplinler Arası Bir Yaklaşım: Rize Kalesi Örneği” projesi için hazırlanmıştır.</p><p><b>Proje öğrencileri</b><br>Mert Muharrem Uzunsakal, Nazlı Yıldırım ve Tuğçe Aksoy</p><p><b>Proje danışmanı</b><br>Ercan Koçan</p><h3 style="font:inherit;font-weight:bold;margin:1em 0 0">Teşekkür</h3>
 <p>Rize Kalesi’nin tarihsel ve kültürel mirasının dijital ortamda tanıtılmasına ve daha geniş kitlelere ulaştırılmasına yönelik çalışmalarımıza verdiği destek ve katkılarından dolayı Rize İl Kültür ve Turizm Müdürü Sayın <strong>Alper Avluk’a</strong>,</p>
 <p>Araştırmada kullanılan teknik ve tarihsel belgelerin temininde sağladığı katkılardan dolayı <strong>Trabzon Rölöve ve Anıtlar Müdürlüğüne</strong>,</p>
@@ -87,6 +99,7 @@ html[dir=rtl] #msg{text-align:right}
 <li>Kul, E. (2018). Rize Kalesi. <i>Karadeniz Araştırmaları, 15</i>(58), 26–49. <a href="https://dergipark.org.tr/tr/pub/karadearas/article/1071612">Makaleyi oku ↗</a></li>
 <li>Prokopios [Procopius]. (1940). <i>Buildings</i> (H. B. Dewing &amp; G. Downey, Çev.). Harvard University Press. <a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Procopius/Buildings/3%2A.html#7">3. kitap, 7. bölüm ↗</a></li></ul><p>Kürkçü, S. (2021, 25 Mart). <a href="https://sketchfab.com/3d-models/rize-kalesi-4e051f88b27348e4836e8dedce16d471"><i>Rize Kalesi</i></a> [3B model]. Sketchfab.</p><p>Dron fotoğrafı Samet Kürkçü’ye aittir. Proje ekibi Google Earth ve Airbus uydu görüntüsü üzerine 1985 planını yerleştirdi, alan kullanımını çizdi ve sanal geziyi hazırladı. Dönem sahneleri kısmen temsilidir.</p></details><p id="visit-total" aria-live="polite" title="Aynı sekmede sayfayı yenilemek yeni bir ziyaret sayılmaz.">Ziyaretçi sayısı yükleniyor…</p>
 <details><summary>Görüş paylaş</summary><form id="feedback"><label for="msg">Rehber hakkında ne düşünüyorsunuz?</label><textarea id="msg" rows="3" required maxlength="1200" placeholder="İsim yazmadan paylaşabilirsiniz."></textarea><button id="send" disabled>Görüşümü gönder</button><small id="reply" role="status"></small></form></details></footer>
+<section class="protect"><h2>Geçmişin izlerini birlikte koruyalım.</h2><p>Bugün gördüğümüz her taş, geçmişten geleceğe taşınan bir hatıradır.</p></section>
 </section>
 <article hidden id="tarih"><div class="eyebrow">Geçmişte nasıldı?</div><h2>Kalenin Tarihi</h2>
 <div class="story">
@@ -277,7 +290,13 @@ stage.ontouchstart=e=>{first=e.touches.length===1?e.touches[0]:null};
 stage.ontouchend=e=>{if(!first)return;let t=e.changedTouches[0],dx=t.clientX-first.clientX,dy=t.clientY-first.clientY;first=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))show(index+(dx<0?1:-1))};
 window.addEventListener('hashchange',()=>viewer.close());
 })();
-</script><script>const links=[];
+</script><script>dict.set('Kaleye nasıl gidilir?', ['How to get to the castle','كيف تصل إلى القلعة؟']);
+dict.set('Yol tarifi Google Haritalar’da açılır.', ['Directions open in Google Maps.','تُفتح الاتجاهات في خرائط Google.']);
+dict.set('İçkale’ye yol tarifi',['Directions to the citadel','الاتجاهات إلى القلعة الداخلية']);
+dict.set('9 numaralı kuleye yol tarifi',['Directions to Tower 9','الاتجاهات إلى البرج رقم 9']);
+dict.set('Geçmişin izlerini birlikte koruyalım.', ['Let’s protect the traces of the past together.','لنحافظ معًا على آثار الماضي.']);
+dict.set('Bugün gördüğümüz her taş, geçmişten geleceğe taşınan bir hatıradır.', ['Every stone we see today carries a memory from the past into the future.','كل حجر نراه اليوم يحمل ذكرى من الماضي إلى المستقبل.']);
+const links=[];
 const walker=document.createTreeWalker(document,NodeFilter.SHOW_TEXT);
 while(walker.nextNode()){
  const n=walker.currentNode,k=n.data.trim();
