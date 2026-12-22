@@ -15,7 +15,32 @@ article{padding:18px 0 44px;border-top:1px solid #ced7cd}article p{max-width:70c
 cite{font:normal .9em system-ui;color:#32604e}.story{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:start}.story h3{margin-top:30px}.story aside{min-width:0;position:sticky;top:20px;margin-top:30px}.fact,.next{padding:24px;background:#e7eee2;border-radius:16px;margin:24px 0}.fact h3,.fact p{margin:0}.fact h3{margin-bottom:10px}.next{background:#163e34;color:#fff}.next a{background:#ffe4ac;color:#12362c;margin-top:16px}.refs{padding-left:20px}.refs li{margin:12px 0}.bib{padding:16px 0;border-block:1px solid #c8d3ca}
 #views,#legend{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}#views button{background:#fffef9;color:#174638;border:1px solid #bdcdc5;border-radius:8px}#views [aria-pressed=true]{background:#174638;color:white}.atlas{position:relative;border-radius:12px;overflow:hidden;border:1px solid #c9d4ce}#viewport{overflow:auto;cursor:grab;scrollbar-width:none;overscroll-behavior:contain;aspect-ratio:1657/915;width:100%;background:#d8e3db}#viewport:active{cursor:grabbing}#viewport img{width:100%;display:block;aspect-ratio:1657/915;user-select:none}.zoom,#fit{position:absolute;top:10px;box-shadow:0 2px 6px #0003}.zoom{left:10px;display:grid}.atlas button{background:#fff;color:#163e34;border-radius:4px}.zoom button{font-size:23px;width:42px;height:42px;padding:0}#fit{right:10px;padding:10px}#legend span{display:flex;align-items:center;font-size:14px;margin-right:12px}#legend span:before{content:'';background:var(--ink);border:1px solid #0002;display:block;width:14px;height:14px;border-radius:3px;margin-right:7px}
 @media(max-width:840px){.story{display:block}.story aside{position:static}#views{gap:4px}#views button{flex:1;padding:8px 3px;font-size:13px}#fit{font-size:12px;padding:7px}.zoom button{width:36px;height:36px}.next,.fact{padding:18px}.tile:nth-child(2) img{object-fit:cover;object-position:center 53%}}
-</style>
+.archiveCover{display:grid;grid-template-columns:55% 1fr;grid-template-rows:56% 44%;gap:3px;height:clamp(138px,13vw,196px);overflow:hidden;background:#fffef9;filter:grayscale(1)}
+.archiveCover canvas:first-child{grid-row:span 2}
+.album{margin:36px 0;border-top:1px solid #ced7cd;padding-top:22px}
+.albumGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 14px;margin-top:18px}
+.albumGrid button{display:flex;flex-direction:column;background:#fffef9;border:1px solid #dcded3;border-radius:12px;overflow:hidden;color:inherit;padding:0;text-align:left;font:500 14px/1.45 system-ui}
+.albumGrid button:hover{border-color:#497763}
+.frame{width:100%;aspect-ratio:4/3;position:relative;display:block;overflow:hidden;background:#e1e1d9}
+.frame:after{content:'↗';position:absolute;right:7px;bottom:7px;background:#10342bd9;color:white;border-radius:50%;padding:2px 7px}
+.frame canvas,.archiveCover canvas{display:block;width:100%;height:100%;object-fit:cover;min-height:0;min-width:0}
+.albumGrid button:hover canvas{transform:scale(1.035)}
+.albumGrid .cap{padding:11px;flex:1}
+.albumGrid small{padding:0 11px 12px;color:#536a5f;font:12px/1.4 system-ui}
+.albumGrid b{display:block;color:#84571d;margin-bottom:4px}
+#viewer{background:#102821;color:white;width:min(96vw,1100px);max-width:none;max-height:96dvh;border:none;border-radius:15px;padding:14px}
+#viewer::backdrop{background:#071710eb}
+body:has(#viewer[open]){overflow:hidden}
+#viewer button{padding:0;width:44px;height:44px;background:#f6efda;color:#143c32;font-size:23px}
+#viewer .stage{display:grid;place-items:center;height:58vh;height:58dvh;touch-action:pan-y pinch-zoom;margin:12px 0}
+#viewer canvas{height:100%;width:100%;min-height:0;min-width:0;object-fit:contain}
+#viewer small{color:#ddc89c}
+#viewer .row{flex-wrap:nowrap}
+#viewer .row span{flex:1;text-align:center}
+@media(max-width:950px){.albumGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:840px){.archiveCover{height:clamp(150px,42vw,265px)}.albumGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px}#viewer .stage{height:49dvh}}
+@media(max-height:500px){#viewer .stage{height:39dvh}}
+</style></style>
 <header><a class="brand" href="#bas"><svg viewBox="0 0 50 42" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 38H48M6 38V16H4V7H8V11H12V7H16V16H14V38M36 38V16H34V7H38V11H42V7H46V16H44V38M14 21H36M20 38V31a5 5 0 0 1 10 0V38M18 21V13H32V21M25 13V2L35 5L25 8"/></svg>Rize Kalesi</a><small id="tag">Ziyaretçi rehberi</small><a class="btn" id="back" href="#bas" hidden>← Ana sayfaya dön</a></header>
 <main>
 <section id="bas">
@@ -23,7 +48,7 @@ cite{font:normal .9em system-ui;color:#32604e}.story{display:grid;grid-template-
 <h1>Kaybolan İzleri Görünür Kılmak:<span>Rize Kalesi'nde Tarihsel Yolculuk</span></h1>
 <p>Tepedeki İçkale ile Cumhuriyet Caddesi’ndeki yuvarlak kule bir zamanlar aynı savunma sisteminin parçalarıydı. Bu rehber, aralarında uzanan surların izini bugünkü Rize’de sürebilmeniz için hazırlandı.</p></div>
 <nav class="grid" aria-label="Rehber bölümleri">
-<a class="tile" href="#tarih"><img src="deniz.webp" alt=""><div class="desc"><div class="title"><h3>Kalenin Tarihi</h3><b aria-hidden="true">→</b></div><p>Geçmişte nasıldı?</p></div></a>
+<a class="tile" href="#tarih"><span class="archiveCover" aria-hidden="true"><canvas></canvas><canvas></canvas><canvas></canvas></span><div class="desc"><div class="title"><h3>Kalenin Tarihi</h3><b aria-hidden="true">→</b></div><p>Geçmişte nasıldı?</p></div></a>
 <a class="tile" href="#bugun"><img src="alan.jpg" alt=""><div class="desc"><div class="title"><h3>Geçmişten Günümüze</h3><b aria-hidden="true">→</b></div><p>Bugüne ne kaldı?</p></div></a>
 <a class="tile" href="#gezi"><img src="gezi.jpg" alt=""><div class="desc"><div class="title"><h3>Tarihe Sanal Yolculuk</h3><b aria-hidden="true">→</b></div><p>Kaleyi dört farklı dönemde 3B olarak gezin.</p></div></a></nav>
 <footer><details><summary>Proje hakkında</summary><p>Bu rehber, 2027 yılı TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri Yarışması kapsamında Rize Fatma-Nuri Erkan Bilim ve Sanat Merkezi öğrencileri tarafından yürütülen “Mekânsal Bütünlüğünü Yitirmiş Tarihî Yapıların Dijital Kültürel Mirasa Dönüştürülmesinde Disiplinler Arası Bir Yaklaşım: Rize Kalesi Örneği” projesi için hazırlanmıştır.</p><p><b>Proje öğrencileri</b><br>Mert Muharrem Uzunsakal, Nazlı Yıldırım ve Tuğçe Aksoy</p><p><b>Proje danışmanı</b><br>Ercan Koçan</p><h3 style="font:inherit;font-weight:bold;margin:1em 0 0">Teşekkür</h3>
@@ -55,7 +80,7 @@ cite{font:normal .9em system-ui;color:#32604e}.story{display:grid;grid-template-
 </section>
 <aside><figure><a id="plan" target="_blank" rel="noopener" href="plan.webp"><img src="plan.webp" alt="Solda İçkale, sağda Karadeniz ve aradaki numaralı kuleler"></a><figcaption>Bryer ve Winfield, 1985, şekil 118 · <a href="plan.webp" target="_blank" rel="noopener">Planı büyüt ↗</a></figcaption></figure>
 <div class="fact"><h3>Biliyor muydunuz?</h3><p>15. yüzyılın son çeyreğinde Atmaca adlı komutanın emrinde 34 muhafız vardı. Aralarında Bosna, Kosova ve Üsküp’ten gelenler de bulunuyordu <cite>(Bostan, 2008)</cite>.</p></div></aside></div>
-<details class="bib"><summary>Kaynakça</summary><ul class="refs">
+<section class="album" aria-label="Tarihsel fotoğraflar"><p>Fotoğrafları büyütmek için seçin. Numaralar Bryer ve Winfield’ın 1985’te yayımlanan eserindeki görsel numaralarıdır.</p><div id="historical" class="albumGrid"></div></section><details class="bib"><summary>Kaynakça</summary><ul class="refs">
 <li>Bostan, İ. (2008). Rize. <i>TDV İslâm Ansiklopedisi</i> (Cilt 35, ss. 147–150). Türkiye Diyanet Vakfı. <a href="https://islamansiklopedisi.org.tr/rize">Maddeyi oku ↗</a></li>
 <li>Bryer, A., &amp; Winfield, D. (1985). <i>The Byzantine monuments and topography of the Pontos</i> (Cilt 1–2). Dumbarton Oaks Research Library and Collection.</li>
 <li>Güveloğlu, A. (2020). Rize’nin Eski Çağ tarihi araştırmalarında karşılaşılan bazı sorunlar üzerine notlar. B. G. Erol, A. Güveloğlu &amp; E. Kul (Ed.), <i>Başlangıçtan 19. yüzyıla Rize tarihi</i> içinde (ss. 23–34). Recep Tayyip Erdoğan Üniversitesi Yayınları.</li>
@@ -70,10 +95,10 @@ cite{font:normal .9em system-ui;color:#32604e}.story{display:grid;grid-template-
 <div class="row"><figcaption>Google Earth · Airbus. Tarihsel plan Bryer ve Winfield (1985). Alan çizimleri proje ekibine aittir.</figcaption><a id="larger" target="_blank" rel="noopener" href="alan.jpg">Büyüt ↗</a></div>
 <div id="legend"><span style="--ink:#fff65b">Yaklaşık tarihsel alan</span><span style="--ink:#efaab2">Binalar</span><span style="--ink:#aaa">Ana yollar</span><span style="--ink:#9ddd85">Korunan kale kesimleri</span></div>
 <p>İçkale, batı surunun 1–2 arasındaki bölümü, 7–8–9 hattındaki sur kalıntıları ve 9 numaralı kule günümüze ulaştı. 3–7 numaralı burç ve kuleler kayboldu. Doğu ve kıyı surlarının güzergâhları tahminîdir <cite>(Bryer ve Winfield, 1985; proje ekibinin saha incelemeleri, 2026)</cite>.</p>
-<div class="row" style="margin:32px 0 14px"><h3>Bugünkü İçkale’yi 3B inceleyin</h3><button id="switch">3B modeli aç</button></div>
+<section class="album"><h3>Günümüze Ulaşan İzler</h3><div id="present" class="albumGrid"></div></section><div class="row" style="margin:32px 0 14px"><h3>Bugünkü İçkale’yi 3B inceleyin</h3><button id="switch">3B modeli aç</button></div>
 <div class="photo"><img loading="lazy" id="drone" src="deniz.webp" alt="İçkale’den Rize kıyısına bakış"><iframe id="current" hidden title="Samet Kürkçü’nün Rize Kalesi modeli" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe></div>
 <p>3B model ve dron fotoğrafı · <a href="https://sketchfab.com/3d-models/rize-kalesi-4e051f88b27348e4836e8dedce16d471" target="_blank" rel="noopener">Samet Kürkçü, Sketchfab ↗</a></p><a class="btn" href="#bas">← Ana sayfaya dön</a></article>
-<article id="gezi" hidden><iframe id="trip" allow="fullscreen" allowfullscreen title="Tarihe Sanal Yolculuk · Dört dönemde Rize Kalesi"></iframe><div class="row"><a class="btn" href="#bas">← Ana sayfaya dön</a><a target="_blank" rel="noopener" href="../yolculuk-v9.html">Yeni sekmede aç ↗</a></div></article></main>
+<article id="gezi" hidden><iframe id="trip" allow="fullscreen" allowfullscreen title="Tarihe Sanal Yolculuk · Dört dönemde Rize Kalesi"></iframe><div class="row"><a class="btn" href="#bas">← Ana sayfaya dön</a><a target="_blank" rel="noopener" href="../yolculuk-v9.html">Yeni sekmede aç ↗</a></div></article></main><dialog id="viewer" aria-labelledby="fullCaption"><div class="row"><button id="prevPic" aria-label="Önceki fotoğraf">←</button><span id="serial"></span><button id="nextPic" aria-label="Sonraki fotoğraf">→</button><button id="dismiss" aria-label="Kapat" autofocus>×</button></div><div id="stage" class="stage"><canvas id="largePhoto"></canvas></div><div aria-live="polite"><div id="fullCaption"></div><small id="credit"></small></div></dialog>
 <script>
 const el=id=>document.getElementById(id),film=el('film'),motion=matchMedia('(prefers-reduced-motion: reduce)');
 let paused=motion.matches;
@@ -152,5 +177,72 @@ else start();
 el('feedback').onsubmit=async e=>{e.preventDefault();const value=el('msg').value.trim();if(!value||!visit)return;el('send').disabled=true;
  try{await rpc('rk_ziyaret',{oturum:visit,kaynak:'dogrudan'});await rpc('rk_gorus',{oturum:visit,metin:value});el('msg').value='';el('reply').textContent='Teşekkür ederiz. Görüşünüz proje ekibine ulaştı.'}catch{el('reply').textContent='Görüşünüz kaydedilemedi. Yeniden deneyebilirsiniz.'}finally{el('send').disabled=false}};
 
+</script><script>(()=>{
+const past=[
+['35','270a','Surlarla çevrili kentten güneye bakış. Aşağı Kale ve İçkale.',38,96,356,225],
+['35','270b','İçkale’nin güneybatı kulesi, dış görünüm.',421,53,248,328],
+['30','270c','İçkale’nin kuzeybatı kulesindeki tuğla kemer.',24,7,627,458],
+['24','271a','1 numaralı burç ve 2 numaralı kule. Dışarıdan kuzeye bakış.',31,32,375,271],
+['24','271b','Surun iç yüzündeki hafifletme kemerleri. Güneye bakış.',33,351,374,264],
+['24','271c','Hafifletme kemerleri ve 2 numaralı kule. İçeriden kuzeye bakış.',459,30,406,584],
+['15','272a','Batı surundaki 5 numaralı kulenin tuğla kemerleri ve tonozları.',46,32,425,551],
+['15','272b','9 numaralı kulenin tabanındaki erken dönem duvar örgüsü.',511,31,414,551],
+['11','272c','Kuzeybatı ucundaki 8 numaralı kule.',144,30,469,557],
+['08','273','Surlarla çevrili kentin deniz tarafındaki liman mendireğinin izleri. Arka planda, doğuda Rize kent merkezi.',32,26,819,383]
+];
+const now=[
+['ic','İçkale','Tepedeki İçkale, Rize kent merkezi ve Karadeniz kıyısı.'],
+['bati','Batı Surları (1–2)','Ağaçlar arasında görülen batı suru kalıntıları.'],
+['yol','Kısmen Korunan Kule','Yol kenarında ayakta kalan kule bölümü ve ona bağlanan sur duvarı.'],
+['hat','Aşağı Kale Surları (7–8–9)','Binalar arasında uzanan sur hattı ve ucundaki yuvarlak kule.'],
+['kule','9 Numaralı Kule – Cumhuriyet Caddesi','Her gün önünden geçtiğiniz bu kulenin Rize Kalesi’nin bir parçası olduğunu biliyor muydunuz?']
+];
+const viewer=el('viewer'),cache=new Map();
+function draw(canvas,item){
+ const [file,label,caption,x,y,w,h]=item;
+ if(!cache.has(file)){
+ const img=new Image();img.src='galeri/'+file+'.webp';cache.set(file,img)
+ }
+ const img=cache.get(file);canvas.item=item;
+ function paint(){
+ if(canvas.item!==item)return;
+ canvas.width=w||img.naturalWidth;canvas.height=h||img.naturalHeight;
+ canvas.getContext('2d').drawImage(img,x||0,y||0,canvas.width,canvas.height,0,0,canvas.width,canvas.height)
+ }
+ if(img.naturalWidth)paint();else img.addEventListener('load',paint,{once:true})
+}
+document.querySelectorAll('.archiveCover canvas').forEach((c,i)=>draw(c,past[[0,2,9][i]]));
+let list,index;
+function source(a,i){return a===past?'Bryer ve Winfield (1985)':i===4?'Fotoğraf · Proje ekibi':'Dron fotoğrafı · Samet Kürkçü'}
+function show(i){
+ index=(i+list.length)%list.length;
+ const item=list[index];
+ el('serial').textContent=(index+1)+' / '+list.length;
+ el('fullCaption').textContent=item[1]+' · '+item[2];
+ el('credit').textContent=source(list,index);
+ draw(el('largePhoto'),item);
+}
+function init(id,a){
+ const root=el(id);
+ a.forEach((item,i)=>{
+ const btn=document.createElement('button');
+ btn.setAttribute('aria-haspopup','dialog');
+ btn.innerHTML='<span class="frame"><canvas aria-hidden="true"></canvas></span><span class="cap"><b>'+item[1]+'</b>'+item[2]+'</span><small>'+source(a,i)+'</small>';
+ btn.onclick=()=>{list=a;show(i);viewer.showModal()};
+ root.append(btn);
+ });
+ const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){root.querySelectorAll('canvas').forEach((c,i)=>draw(c,a[i]));io.disconnect()}},{rootMargin:'400px'});
+ io.observe(root)
+}
+init('historical',past);init('present',now);
+el('dismiss').onclick=()=>viewer.close();
+el('prevPic').onclick=()=>show(index-1);el('nextPic').onclick=()=>show(index+1);
+viewer.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(index+(e.key==='ArrowLeft'?-1:1))}};
+let first;
+const stage=el('stage');
+stage.ontouchstart=e=>{first=e.touches.length===1?e.touches[0]:null};
+stage.ontouchend=e=>{if(!first)return;let t=e.changedTouches[0],dx=t.clientX-first.clientX,dy=t.clientY-first.clientY;first=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))show(index+(dx<0?1:-1))};
+window.addEventListener('hashchange',()=>viewer.close());
+})();
 </script></html>
 
