@@ -91,3 +91,8 @@
 /* The question scrolls away with the page, leaving all source/answer content reachable. */
 body{overflow:auto}.app{height:auto;min-height:100dvh;overflow:visible}.screen:has(.topic-work){overflow:visible;display:block}.mobile-topic-heading{max-height:none;overflow:visible}.topic-work{overflow:visible}.screen{overflow:visible;flex:none}.welcome{overflow:visible;margin:0 auto}.full-panel{min-height:180px}.pane-body{overscroll-behavior:auto}main{flex:none}.sidebar{flex:none}
 }
+
+@media screen {
+  .app:not(.working) .banner {width:100%;height:auto;aspect-ratio:3/1;min-height:0;max-height:45vh}
+  .app:not(.working) .slide:first-child img {animation:none}
+}

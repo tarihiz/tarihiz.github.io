@@ -247,9 +247,9 @@ function draw() {
     }
   },['reply','ask'].includes(b.dataset.action)));
 }
-const bannerFiles=['banner-01-genel.png','banner-02-orta-asya.png','banner-03-selcuklu.png','banner-04-osmanli.png','banner-05-cumhuriyet.png'];
-const bannerNames=['Tarihsel dönemler','Orta Asya','Selçuklu','Osmanlı','Cumhuriyet'];let slide=1,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
-$('#slides').innerHTML=bannerFiles.map((f,i)=>`<div class="slide ${i===slide?'active':''}" aria-hidden="${i!==slide}"><img src="../assets/${f}" alt="${bannerNames[i]}" ${i?'loading="eager"':''}></div>`).join('');
+const bannerFiles=['tarihiz-panorama.webp','banner-02-orta-asya.png','banner-03-selcuklu.png','banner-04-osmanli.png','banner-05-cumhuriyet.png'];
+const bannerNames=['Göbeklitepe, Altın Elbiseli Adam, Osmanlı kahvehanesi, eğitim haritası ve Rize’de yolculuk','Orta Asya','Selçuklu','Osmanlı','Cumhuriyet'];let slide=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#slides').innerHTML=bannerFiles.map((f,i)=>`<div class="slide ${i===slide?'active':''}" aria-hidden="${i!==slide}"><img src="../assets/${f}" alt="${bannerNames[i]}" ${i?'loading="lazy"':'fetchpriority="high"'}></div>`).join('');
 setInterval(() => {
   if (paused || document.hidden) return;
   const slides = document.querySelectorAll('.slide');
