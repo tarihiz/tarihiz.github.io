@@ -96,3 +96,45 @@ body{overflow:auto}.app{height:auto;min-height:100dvh;overflow:visible}.screen:h
   .app:not(.working) .banner {width:100%;height:auto;aspect-ratio:3/1;min-height:0;max-height:45vh}
   .app:not(.working) .slide:first-child img {animation:none}
 }
+
+/* Only the mobile welcome screen. */
+@media screen and (max-width:760px) {
+  .app:has(.welcome) .sidebar {
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-rows:auto auto;
+    align-items:stretch;
+    gap:0 8px;
+    padding:6px 12px;
+  }
+  .app:has(.welcome) .brand {
+    grid-area:1/1/3/2;
+    flex-direction:row;
+    justify-content:flex-start;
+    gap:10px;
+    width:auto; min-width:0; min-height:0;
+    background:none; border:none; padding:0;
+    color:#fff6e1;
+  }
+  .app:has(.welcome) .brand img {
+    width:clamp(64px,18vw,78px); height:auto;
+    border-radius:10px; background:#f6eedc; padding:6px;
+  }
+  .app:has(.welcome) .brand span {
+    flex:0 1 145px; text-align:left;
+    font:600 clamp(13px,3.5vw,16px)/1.3 Georgia,serif;
+    overflow-wrap:anywhere;
+  }
+  .app:has(.welcome) :is(.about,.contribute-link) {
+    grid-column:2; min-height:44px; padding:4px 2px;
+    text-align:right; font:clamp(12px,3.25vw,14px)/1.3 Arial,sans-serif;
+  }
+  .app:has(.welcome) .contribute-link {border-top:1px solid #ffffff38;border-radius:0}
+  .screen:has(.welcome) {padding:0 18px 18px}
+  .welcome {width:100%;max-width:530px;padding:0}
+  .welcome h1 {margin:18px auto 14px;font:bold clamp(22px,5.9vw,28px)/1.18 Georgia,serif;text-wrap:balance}
+  .welcome .lead {font-size:clamp(17px,4.55vw,20px);line-height:1.4;margin:0 auto 14px;text-wrap:pretty}
+  .welcome .lead:first-of-type {text-wrap:balance}
+  .welcome p:not(.lead) {font:15px/1.45 Arial,sans-serif;margin:16px auto;text-wrap:balance}
+  .welcome .primary {min-width:160px;min-height:48px;padding:10px 26px;border-radius:14px}
+  .app:has(.welcome) footer:not(:has(span:not(:empty))) {display:none}
+}
