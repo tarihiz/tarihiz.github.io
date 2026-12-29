@@ -247,8 +247,8 @@ function draw() {
     }
   },['reply','ask'].includes(b.dataset.action)));
 }
-const bannerFiles=['tarihiz-panorama.webp','banner-02-orta-asya.png','banner-03-selcuklu.png','banner-04-osmanli.png','banner-05-cumhuriyet.png'];
-const bannerNames=['Göbeklitepe, Altın Elbiseli Adam, Osmanlı kahvehanesi, eğitim haritası ve Rize’de yolculuk','Orta Asya','Selçuklu','Osmanlı','Cumhuriyet'];let slide=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bannerFiles=['tarihiz-panorama.webp','tarihiz-01-social.webp','tarihiz-02-social.webp','tarihiz-03-social.webp','tarihiz-04-social.webp','tarihiz-05-social.webp'];
+const bannerNames=['Göbeklitepe, Altın Elbiseli Adam, Osmanlı kahvehanesi, eğitim haritası ve Rize’de yolculuk','Osmanlı mahallesinde fırın ve sokak yaşamı','Türkistan’da dokuma ve yayla yaşamı','Geçmişte bir sınıfta öğretmen ve öğrenciler','Rize’de çay sepetlerini kamyona yükleyen köylüler','Dijital olarak renk kazanan İstanbul kıyı pazarı'];let slide=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('#slides').innerHTML=bannerFiles.map((f,i)=>`<div class="slide ${i===slide?'active':''}" aria-hidden="${i!==slide}"><img src="../assets/${f}" alt="${bannerNames[i]}" ${i?'loading="lazy"':'fetchpriority="high"'}></div>`).join('');
 setInterval(() => {
   if (paused || document.hidden) return;
